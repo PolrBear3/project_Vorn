@@ -15,8 +15,9 @@ MonoBehaviour:
   _cardName: "Trainee\u2019s Blade"
   _cardDescription: "{healOrDamage} {healthModifyValue} to {targetSelectCount} target(s)
     within a range of {interactRange} tile(s). Hero must be within targeting range
-    to {healOrDamage}. \n\nWhen a target is removed after damage, remove this card
-    and add \"Journyman\u2019s Dagger\" to your hand."
+    to {healOrDamage}.\n\nAfter successfully damaging a target, if this card does
+    not get destroyed until next turn, remove it and add \"Journyman\u2019s Dagger\"
+    to your hand."
   _contentSprite: {fileID: -1398126270, guid: 9c318aef96e4541adb575bbae3e2530f, type: 3}
   _placePrefab: {fileID: 5872119147447841748, guid: 419f7e890e07c428db263dc5ccf7edb0, type: 3}
   _interactionData:

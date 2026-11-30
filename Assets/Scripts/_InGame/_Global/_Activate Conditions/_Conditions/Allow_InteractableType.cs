@@ -13,12 +13,11 @@ public class Allow_InteractableType : ActivateCondition_ScrObj
     // ActivateCondition_ScrObj
     public override bool Activate_Available(Tile activatingTile)
     {
-        if (activatingTile == null) return false;
+        IInteractable activatingInteractable = activatingTile.CurrentOccupant_Interactable();
+        if (activatingInteractable == null) return false;
 
-        IInteractable target = activatingTile.CurrentOccupant_Interactable();
-
-        if (target is Card || target is Hero) return _allowFriendly;
-        if (target is Enemy) return _allowEnemy;
+        if (activatingInteractable is Card || activatingInteractable is Hero) return _allowFriendly;
+        if (activatingInteractable is Enemy) return _allowEnemy;
 
         return false;
     }

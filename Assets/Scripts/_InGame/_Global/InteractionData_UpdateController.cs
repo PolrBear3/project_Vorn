@@ -23,7 +23,7 @@ public class InteractionData_UpdateController : MonoBehaviour
     private EventBus_Controller _deathUpdateActionBus = new();
     public EventBus_Controller deathUpdateActionBus => _deathUpdateActionBus;
 
-    public Action OnPreDeathActionDataUpdate;
+    public Action OnDeathDataUpdate;
 
 
     // Data
@@ -76,7 +76,7 @@ public class InteractionData_UpdateController : MonoBehaviour
         yield return null;
         while (CurrentAnimatorState_Playing()) yield return null;
 
-        OnPreDeathActionDataUpdate?.Invoke();
+        OnDeathDataUpdate?.Invoke();
         yield return _deathUpdateActionBus.RunSequential_DelayBusEvents();
 
         if (_preserveAfterDeath) yield break;

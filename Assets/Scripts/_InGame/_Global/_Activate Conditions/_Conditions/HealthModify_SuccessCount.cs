@@ -12,11 +12,10 @@ public class HealthModify_SuccessCount : ActivateCondition_ScrObj
     // ActivateCondition_ScrObj
     public override bool Activate_Available(Tile activatingTile)
     {
-        IInteractable interactable = activatingTile.CurrentOccupant_Interactable();
-        if (interactable == null) return false;
+        IInteractable activatingInteractable = activatingTile.CurrentOccupant_Interactable();
+        if (activatingInteractable == null) return false;
 
-        int modifyCount = interactable.interactionDataUpdater.targetData.healthModifyHistoryDatas.Count;
-
+        int modifyCount = activatingInteractable.interactionDataUpdater.targetData.healthModifyHistoryDatas.Count;
         return modifyCount >= _successCount;
     }
 }

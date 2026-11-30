@@ -221,6 +221,28 @@ public class HandInventory : MonoBehaviour, ISubscriptionHandler
 
 
     // Hand
+    public bool Has_HandCard(Card_ScrObj targetCard)
+    {
+        for (int i = 0; i < _handCards.Count; i++)
+        {
+            if (targetCard != _handCards[i].cardData.cardScrObj) continue;
+            return true;
+        }
+        return false;
+    }
+    public int HandCard_Count(Card_ScrObj targetCard)
+    {
+        int count = 0;
+
+        for (int i = 0; i < _handCards.Count; i++)
+        {
+            if (targetCard != _handCards[i].cardData.cardScrObj) continue;
+            count++;
+        }
+        return count;
+    }
+
+
     public HandCard AddCard_toHand(CardData addCardData)
     {
         if (_handCards.Count >= _maxHandCardCount) return null;
@@ -237,23 +259,42 @@ public class HandInventory : MonoBehaviour, ISubscriptionHandler
 
         return addCard;
     }
-    public void RemoveCard_fromHand(HandCard removeCard)
+
+    public bool RemoveCard_fromHand(HandCard removeHandCard)
     {
-        if (_handCards == null || _handCards.Count <= 0) return;
+        if (_handCards == null || _handCards.Count <= 0) return false;
 
         for (int i = 0; i < _handCards.Count; i++)
         {
             HandCard cardToRemove = _handCards[i];
-            if (removeCard != cardToRemove) continue;
+            if (removeHandCard != cardToRemove) continue;
 
             _handCards.RemoveAt(i);
             Destroy(cardToRemove.gameObject);
 
-            break;
+            Update_HandCardPositions();
+            Update_CardPlatform();
+
+            return true;
+        }
+        return false;
+    }
+    public bool RemoveCard_fromHand(Card_ScrObj removeCard)
+    {
+        List<HandCard> removeHandCards = new();
+
+        for (int i = 0; i < _handCards.Count; i++)
+        {
+            HandCard handCard = _handCards[i];
+
+            if (removeCard != handCard.cardData.cardScrObj) continue;
+            removeHandCards.Add(handCard);
         }
 
-        Update_HandCardPositions();
-        Update_CardPlatform();
+        int removeCount = removeHandCards.Count;
+        if (removeCount <= 0) return false;
+
+        return RemoveCard_fromHand(removeHandCards[UnityEngine.Random.Range(0, removeCount)]);
     }
 
     private CardData DrawCardData()

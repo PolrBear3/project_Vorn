@@ -16,7 +16,9 @@ public class Interactable_inRange : ActivateCondition_ScrObj
     // ActivateCondition_ScrObj
     public override bool Activate_Available(Tile activatingTile)
     {
-        int interactRange = CurrentInteractable_InteractRange(activatingTile);
+        IInteractable activatingInteractable = activatingTile.CurrentOccupant_Interactable();
+
+        int interactRange = CurrentInteractable_InteractRange(activatingInteractable);
         List<Tile> rangeTiles = GameManager.instance.tileManager.Distanced_Tiles(activatingTile, interactRange);
 
         if (HeroContain_Check(rangeTiles) == false) return false;
@@ -28,14 +30,10 @@ public class Interactable_inRange : ActivateCondition_ScrObj
 
 
     // Data
-    private int CurrentInteractable_InteractRange(Tile currentTile)
+    private int CurrentInteractable_InteractRange(IInteractable currentInteractable)
     {
-        if (currentTile == null) return 0;
-
-        IInteractable interactable = currentTile.CurrentOccupant_Interactable();
-        if (interactable == null) return 0;
-
-        return interactable.interactionDataUpdater.targetData.interactRange;
+        if (currentInteractable == null) return 0;
+        return currentInteractable.interactionDataUpdater.targetData.interactRange;
     }
 
     private bool HeroContain_Check(List<Tile> rangeTiles)

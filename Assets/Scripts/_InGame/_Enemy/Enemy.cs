@@ -78,7 +78,7 @@ public class Enemy : MonoBehaviour, ISubscriptionHandler, IInteractable
         _data.currentData.OnHealthUpdate += _healthBar.Update_Fill;
         _spawnSkillBus.Register(0, _interactionDataUpdater.Handle_StateUpdate);
 
-        _interactionDataUpdater.OnPreDeathActionDataUpdate += Remove_Data;
+        _interactionDataUpdater.OnDeathDataUpdate += Remove_Data;
 
         GameManager.instance.stageManager.endTurnEventBus.Register(0, _data.currentData.Track_TurnCount);
     }
@@ -90,7 +90,7 @@ public class Enemy : MonoBehaviour, ISubscriptionHandler, IInteractable
         _data.currentData.OnHealthUpdate += _healthBar.Update_Fill;
         _spawnSkillBus.UnRegister(_interactionDataUpdater.Handle_StateUpdate);
 
-        _interactionDataUpdater.OnPreDeathActionDataUpdate -= Remove_Data;
+        _interactionDataUpdater.OnDeathDataUpdate -= Remove_Data;
 
         GameManager.instance.stageManager.endTurnEventBus.UnRegister(_data.currentData.Track_TurnCount);
     }

@@ -86,7 +86,7 @@ public class Card : MonoBehaviour, ISubscriptionHandler, ITileTargeting, IIntera
     public void Subscribe_All()
     {
         _placeUpdateActionBus.Register(0, _interactionDataUpdater.Handle_StateUpdate);
-        _interactionDataUpdater.OnPreDeathActionDataUpdate += Remove_Data;
+        _interactionDataUpdater.OnDeathDataUpdate += Remove_Data;
 
         GameManager.instance.stageManager.endTurnEventBus.Register(0, _data.currentData.Track_TurnCount);
     }
@@ -96,7 +96,7 @@ public class Card : MonoBehaviour, ISubscriptionHandler, ITileTargeting, IIntera
         UnRegister_SkillDatas();
 
         _placeUpdateActionBus.UnRegister(_interactionDataUpdater.Handle_StateUpdate);
-        _interactionDataUpdater.OnPreDeathActionDataUpdate -= Remove_Data;
+        _interactionDataUpdater.OnDeathDataUpdate -= Remove_Data;
 
         GameManager.instance.stageManager.endTurnEventBus.UnRegister(_data.currentData.Track_TurnCount);
     }
@@ -123,13 +123,13 @@ public class Card : MonoBehaviour, ISubscriptionHandler, ITileTargeting, IIntera
         _modifyIndicator.Update_ModifyValue(_data.currentData.healthModifyValue);
         _modifyIndicator.Toggle_ValueBox(false);
     }
-    private void Remove_Data()
+    public void Remove_Data()
     {
         GameManager manager = GameManager.instance;
 
         manager.deckBuildManager.data.RemoveCard_fromBuiltDeck(_data.isGenerated ? null : _data.cardScrObj, 1);
-        manager.cardManager.placedCards.Remove(this);
 
+        manager.cardManager.placedCards.Remove(this);
         _placedTile.Update_CurrentOccupant(null);
     }
 

@@ -14,9 +14,9 @@ public class Allow_Interactable : ActivateCondition_ScrObj
 
 
     // ActivateCondition_ScrObj
-    public override bool Activate_Available(Tile activatingTile)
+    public override bool Activate_Available(ActivateCondition_Data data)
     {
-        IInteractable activatingInteractable = activatingTile.CurrentOccupant_Interactable();
+        IInteractable activatingInteractable = data.interactableSource;
         if (activatingInteractable == null) return false;
 
         bool heroMatch = _isHero && activatingInteractable is Hero;

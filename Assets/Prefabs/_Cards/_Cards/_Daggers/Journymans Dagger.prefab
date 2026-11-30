@@ -158,45 +158,16 @@ PrefabInstance:
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 5745818195482502680, guid: cae35370ec70f430d831db32732cc2b6, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 5832388758015222684}
+      addedObject: {fileID: 7769067168080954691}
     - targetCorrespondingSourceObject: {fileID: 5745818195482502680, guid: cae35370ec70f430d831db32732cc2b6, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 7769067168080954691}
+      addedObject: {fileID: 5832388758015222684}
   m_SourcePrefab: {fileID: 100100000, guid: cae35370ec70f430d831db32732cc2b6, type: 3}
 --- !u!1 &5872119147447841748 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 5745818195482502680, guid: cae35370ec70f430d831db32732cc2b6, type: 3}
   m_PrefabInstance: {fileID: 2215993618174318028}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &5832388758015222684
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5872119147447841748}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 1cf141eef20744346bb2cc955983acb3, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _configurationData:
-    _maxActivationCount: 0
-    _activationDelayTurnCount: 1
-    _includeCurrentTile: 1
-    _duplicateTargeting: 0
-  _currentTileConditions:
-  - {fileID: 11400000, guid: d544867cf6a3b46b38cf828d0e4dcdf1, type: 2}
-  _candidateTargetTileConditions: []
-  _addData:
-    _isPrioritizedUpdate: 0
-    _updateAmount: 1
-    _updateCards:
-    - {fileID: 11400000, guid: 412d9c3596ba84b32a380e5958d23853, type: 2}
-  _removeData:
-    _isPrioritizedUpdate: 0
-    _updateAmount: 0
-    _updateCards: []
 --- !u!114 &7769067168080954691
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -211,10 +182,39 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _configurationData:
     _maxActivationCount: 0
-    _activationDelayTurnCount: 1
+    _activationDelayTurnCount: 0
     _includeCurrentTile: 1
     _duplicateTargeting: 0
   _currentTileConditions:
   - {fileID: 11400000, guid: d544867cf6a3b46b38cf828d0e4dcdf1, type: 2}
   _candidateTargetTileConditions: []
   _targetCards: []
+--- !u!114 &5832388758015222684
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5872119147447841748}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1cf141eef20744346bb2cc955983acb3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _configurationData:
+    _maxActivationCount: 0
+    _activationDelayTurnCount: 0
+    _includeCurrentTile: 1
+    _duplicateTargeting: 0
+  _currentTileConditions:
+  - {fileID: 11400000, guid: d544867cf6a3b46b38cf828d0e4dcdf1, type: 2}
+  _candidateTargetTileConditions: []
+  _addData:
+    _isPrioritizedUpdate: 0
+    _updateAmount: 1
+    _updateCards:
+    - {fileID: 11400000, guid: 412d9c3596ba84b32a380e5958d23853, type: 2}
+  _removeData:
+    _isPrioritizedUpdate: 0
+    _updateAmount: 0
+    _updateCards: []

@@ -150,7 +150,7 @@ public class Enemy : MonoBehaviour, ISubscriptionHandler, IInteractable
         {
             Tile targetTile = targetTiles[i];
 
-            if (CustomData_Utility.Conditions_ActivateAvailable(targetTile, _targetTileConditions) == false) continue;
+            if (CustomData_Utility.Conditions_ActivateAvailable(new(targetTile, targetTile.CurrentOccupant_Interactable()), _targetTileConditions) == false) continue;
             return targetTile;
         }
         return null;
@@ -349,8 +349,10 @@ public class Enemy : MonoBehaviour, ISubscriptionHandler, IInteractable
         }
 
 
+        Tile currentTile = _movement.currentTile;
+
         // action start condition check
-        if (CustomData_Utility.Conditions_ActivateAvailable(_movement.currentTile, _currentTileConditions) == false)
+        if (CustomData_Utility.Conditions_ActivateAvailable(new(currentTile, currentTile.CurrentOccupant_Interactable()), _currentTileConditions) == false)
         {
             Reset_ActionDatas();
             yield break;

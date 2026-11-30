@@ -76,7 +76,13 @@ public abstract class EnemySkill : MonoBehaviour
         int interactRange = _enemy.data.currentData.interactRange;
 
         List<Tile> interactRangeTiles = GameManager.instance.tileManager.Distanced_Tiles(currentTile, interactRange);
-        interactRangeTiles = CustomData_Utility.Conditions_ActivateAvailableTiles(interactRangeTiles, _candidateTargetTileConditions);
+        List<ActivateCondition_Data> interactRangeDatas = new();
+
+        foreach (Tile tile in interactRangeTiles)
+        {
+            interactRangeDatas.Add(new(tile, tile.CurrentOccupant_Interactable()));
+        }
+        interactRangeTiles = CustomData_Utility.Conditions_ActivateAvailableTiles(interactRangeDatas, _candidateTargetTileConditions);
 
         return interactRangeTiles;
     }
@@ -91,7 +97,7 @@ public abstract class EnemySkill : MonoBehaviour
         {
             case EnemySkillTarget.CurrentTile:
 
-                if (CustomData_Utility.Conditions_ActivateAvailable(currentTile, _candidateTargetTileConditions) == false) break;
+                if (CustomData_Utility.Conditions_ActivateAvailable(new(currentTile, _enemy), _candidateTargetTileConditions) == false) break;
 
                 targetTiles.Add(currentTile);
                 break;
@@ -102,7 +108,9 @@ public abstract class EnemySkill : MonoBehaviour
                 Tile damagingTile = _enemy.damagingTile;
 
                 if (damagingTile == null) break;
-                if (CustomData_Utility.Conditions_ActivateAvailable(damagingTile, _candidateTargetTileConditions) == false) break;
+
+                ActivateCondition_Data damagingData = new(damagingTile, damagingTile.CurrentOccupant_Interactable());
+                if (CustomData_Utility.Conditions_ActivateAvailable(damagingData, _candidateTargetTileConditions) == false) break;
 
                 targetTiles.Add(damagingTile);
                 break;
@@ -196,7 +204,8 @@ public abstract class EnemySkill : MonoBehaviour
         if (_configurationData.On_ActivationDelay(_enemy.data.currentData.turnCount)) yield break;
         if (_configurationData.MaxCount_Activated(_runTimeData.activationCount)) yield break;
 
-        if (CustomData_Utility.Conditions_ActivateAvailable(_enemy.movement.currentTile, _triggerConditions) == false) yield break;
+        Tile currentTile = _enemy.movement.currentTile;
+        if (CustomData_Utility.Conditions_ActivateAvailable(new(currentTile, currentTile.CurrentOccupant_Interactable()), _triggerConditions) == false) yield break;
 
         if (_runTimeData.On_ActivationCoolTime(_configurationData.activationCoolTime)) yield break;
         _runTimeData.Track_ActivationCount();

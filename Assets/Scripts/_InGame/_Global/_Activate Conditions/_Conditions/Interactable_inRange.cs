@@ -14,12 +14,12 @@ public class Interactable_inRange : ActivateCondition_ScrObj
 
 
     // ActivateCondition_ScrObj
-    public override bool Activate_Available(Tile activatingTile)
+    public override bool Activate_Available(ActivateCondition_Data data)
     {
-        IInteractable activatingInteractable = activatingTile.CurrentOccupant_Interactable();
+        IInteractable activatingInteractable = data.interactableSource;
 
         int interactRange = CurrentInteractable_InteractRange(activatingInteractable);
-        List<Tile> rangeTiles = GameManager.instance.tileManager.Distanced_Tiles(activatingTile, interactRange);
+        List<Tile> rangeTiles = GameManager.instance.tileManager.Distanced_Tiles(data.activatingTile, interactRange);
 
         if (HeroContain_Check(rangeTiles) == false) return false;
         if (CardsContain_Check(rangeTiles) == false) return false;

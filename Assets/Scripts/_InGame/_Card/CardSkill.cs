@@ -77,7 +77,13 @@ public abstract class CardSkill : MonoBehaviour
     public List<Tile> InteractRange_Tiles()
     {
         List<Tile> interactRangeTiles = GameManager.instance.tileManager.Distanced_Tiles(_card.placedTile, _card.data.currentData.interactRange);
-        interactRangeTiles = CustomData_Utility.Conditions_ActivateAvailableTiles(interactRangeTiles, _candidateTargetTileConditions);
+        List<ActivateCondition_Data> interactRangeDatas = new();
+
+        foreach (Tile tile in interactRangeTiles)
+        {
+            interactRangeDatas.Add(new(tile, tile.CurrentOccupant_Interactable()));
+        }
+        interactRangeTiles = CustomData_Utility.Conditions_ActivateAvailableTiles(interactRangeDatas, _candidateTargetTileConditions);
 
         if (_configurationData.includeCurrentTile) return interactRangeTiles;
         interactRangeTiles.Remove(_card.placedTile);
@@ -86,7 +92,7 @@ public abstract class CardSkill : MonoBehaviour
     }
     public List<Tile> CurrentTarget_Tiles()
     {
-        List<Tile> targetTiles = new();
+        List<Tile> currentTargetTiles = new();
 
         Tile placedTile = _card.placedTile;
         List<Tile> interactRangeTiles = InteractRange_Tiles();
@@ -96,9 +102,9 @@ public abstract class CardSkill : MonoBehaviour
             case CardSkillTarget.CurrentTile:
 
                 if (_configurationData.includeCurrentTile == false) break;
-                if (CustomData_Utility.Conditions_ActivateAvailable(placedTile, _candidateTargetTileConditions) == false) break;
+                if (CustomData_Utility.Conditions_ActivateAvailable(new(placedTile, card), _candidateTargetTileConditions) == false) break;
 
-                targetTiles.Add(placedTile);
+                currentTargetTiles.Add(placedTile);
                 break;
 
 
@@ -107,15 +113,25 @@ public abstract class CardSkill : MonoBehaviour
                 Tile actionTargetingTile = _card.actionTargetingTile;
 
                 if (actionTargetingTile == null) break;
-                if (CustomData_Utility.Conditions_ActivateAvailable(actionTargetingTile, _candidateTargetTileConditions) == false) break;
 
-                targetTiles.Add(actionTargetingTile);
+                ActivateCondition_Data actionTargetingData = new(actionTargetingTile, actionTargetingTile.CurrentOccupant_Interactable());
+                if (CustomData_Utility.Conditions_ActivateAvailable(actionTargetingData, _candidateTargetTileConditions) == false) break;
+
+                currentTargetTiles.Add(actionTargetingTile);
                 break;
 
 
             case CardSkillTarget.TargetingTiles:
 
-                targetTiles = CustomData_Utility.Conditions_ActivateAvailableTiles(new(_card.tileTargeting.recentTargetingTiles), _candidateTargetTileConditions);
+                List<Tile> recentTargetingTiles = new(_card.tileTargeting.recentTargetingTiles);
+                List<ActivateCondition_Data> racentTargetingDatas = new();
+
+                foreach (Tile tile in recentTargetingTiles)
+                {
+                    racentTargetingDatas.Add(new(tile, tile.CurrentOccupant_Interactable()));
+                }
+
+                currentTargetTiles = CustomData_Utility.Conditions_ActivateAvailableTiles(racentTargetingDatas, _candidateTargetTileConditions);
                 break;
 
 
@@ -126,17 +142,17 @@ public abstract class CardSkill : MonoBehaviour
 
                 int randIndex = Random.Range(0, rangeTileCount);
 
-                targetTiles.Add(interactRangeTiles[randIndex]);
+                currentTargetTiles.Add(interactRangeTiles[randIndex]);
                 break;
 
 
             case CardSkillTarget.InteractRangeTiles:
 
-                targetTiles = interactRangeTiles;
+                currentTargetTiles = interactRangeTiles;
                 break;
         }
 
-        return targetTiles;
+        return currentTargetTiles;
     }
 
     public List<Tile> SpawnTarget_Tiles(int spawnCount)
@@ -327,7 +343,7 @@ public abstract class CardSkill : MonoBehaviour
         if (_configurationData.On_ActivationDelay(_card.data.currentData.turnCount)) yield break;
         if (_configurationData.MaxCount_Activated(_runTimeData.activationCount)) yield break;
 
-        if (CustomData_Utility.Conditions_ActivateAvailable(_card.placedTile, _currentTileConditions) == false) yield break;
+        if (CustomData_Utility.Conditions_ActivateAvailable(new(_card.placedTile, _card), _currentTileConditions) == false) yield break;
 
         _runTimeData.Track_ActivationCount();
         yield return Activate_Skill();

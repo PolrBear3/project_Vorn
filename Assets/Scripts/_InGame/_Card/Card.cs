@@ -210,7 +210,7 @@ public class Card : MonoBehaviour, ISubscriptionHandler, ITileTargeting, IIntera
         for (int i = 0; i < targetingTiles.Count; i++)
         {
             Tile tile = targetingTiles[i];
-            if (CustomData_Utility.Conditions_ActivateAvailable(tile, _eachTargetingTileConditions) == false) continue;
+            if (CustomData_Utility.Conditions_ActivateAvailable(new(tile, this), _eachTargetingTileConditions) == false) continue;
 
             _actionTargetingTile = tile;
 
@@ -260,7 +260,7 @@ public class Card : MonoBehaviour, ISubscriptionHandler, ITileTargeting, IIntera
             yield break;
         }
 
-        if (CustomData_Utility.Conditions_ActivateAvailable(_placedTile, _currentTileConditions) == false)
+        if (CustomData_Utility.Conditions_ActivateAvailable(new(_placedTile, this), _currentTileConditions) == false)
         {
             Reset_ActionDatas();
             yield break;

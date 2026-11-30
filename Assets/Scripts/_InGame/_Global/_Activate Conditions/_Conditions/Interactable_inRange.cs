@@ -7,6 +7,7 @@ public class Interactable_inRange : ActivateCondition_ScrObj
 {
     [Space(20)]
     [SerializeField] private bool _containHero;
+
     [Space(10)]
     [SerializeField] private Card_ScrObj[] _containCards;
     [SerializeField] private Enemy_ScrObj[] _containEnemies;

@@ -6,6 +6,6 @@ using UnityEngine;
 public class Enemy_ScrObj : CharacterScrObj
 {
     [Space(40)]
-    [SerializeField][Range(0, 10)] private int _movementRange;
-    public int movementRange => _movementRange;
+    [SerializeField][Range(0, 10)] private int _movementCoolTime;
+    public int movementCoolTime => _movementCoolTime;
 }

@@ -131,14 +131,36 @@ public class EnemyManager : MonoBehaviour, ISubscriptionHandler
 
         return spawnedEnemy;
     }
-    public IEnumerator DelaySpawn(Enemy_ScrObj spawnEnemy, Tile spawnTile)
+
+    public IEnumerator DelaySpawn(Enemy_ScrObj spawnEnemy, Tile spawnTile, InteractionData rootData)
     {
         Enemy enemy = Spawn(spawnEnemy, spawnTile);
+        if (enemy == null) yield break;
+
+        enemy.data.currentData.Track_VariantCount(rootData);
 
         yield return null;
         while (enemy.animator.CurrentState_Playing()) yield return null;
 
         yield return enemy.spawnSkillBus.RunSequential_DelayBusEvents();
+    }
+    public IEnumerator DelaySpawn(Enemy_ScrObj spawnEnemy, Tile spawnTile)
+    {
+        yield return DelaySpawn(spawnEnemy, spawnTile, null);
+    }
+
+
+    private IEnumerator Update_SpawnData()
+    {
+        if (_spawnedEnemies.Count > 0) yield break;
+
+        StageMap_Data stageMapData = GameManager.instance.stageManager.stageMap.data;
+
+        StageData currentStageData = stageMapData.Current_StageData();
+        if (currentStageData == null) yield break;
+
+        if (currentStageData.Update_EnemySpawnData()) yield break;
+        stageMapData.Complete_CurrentStageData();
     }
 
     private IEnumerator Sequential_DelaySpawn(Enemy_SpawnData spawnData)
@@ -153,19 +175,6 @@ public class EnemyManager : MonoBehaviour, ISubscriptionHandler
 
             yield return DelaySpawn(spawnEnemies[i], spawnTile);
         }
-    }
-
-    private IEnumerator Update_SpawnData()
-    {
-        if (_spawnedEnemies.Count > 0) yield break;
-
-        StageMap_Data stageMapData = GameManager.instance.stageManager.stageMap.data;
-
-        StageData currentStageData = stageMapData.Current_StageData();
-        if (currentStageData == null) yield break;
-
-        if (currentStageData.Update_EnemySpawnData()) yield break;
-        stageMapData.Complete_CurrentStageData();
     }
     private IEnumerator Spawn_CurrentSpawnData()
     {

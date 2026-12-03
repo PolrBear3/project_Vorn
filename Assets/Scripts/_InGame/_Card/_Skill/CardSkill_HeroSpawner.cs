@@ -27,6 +27,8 @@ public class CardSkill_HeroSpawner : CardSkill
         currentTile.Update_CurrentOccupant(spawnHeroObj);
 
         spawnHero.Set_Data(selectedHero); // set data before tracking hero
+        spawnHero.data.currentData.Track_VariantCount(card.data.currentData);
+
         manager.heroManager.Track_SpawnedHero(spawnHero);
 
         spawnHero.movement.Set_CurrentTile(currentTile);

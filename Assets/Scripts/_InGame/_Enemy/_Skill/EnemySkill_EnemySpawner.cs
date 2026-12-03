@@ -27,7 +27,7 @@ public class EnemySkill_EnemySpawner : EnemySkill
 
         for (int i = 0; i < spawnTiles.Count; i++)
         {
-            yield return enemyManager.DelaySpawn(SpawnEnemy(), spawnTiles[i]);
+            yield return enemyManager.DelaySpawn(SpawnEnemy(), spawnTiles[i], enemy.data.currentData);
         }
     }
 }

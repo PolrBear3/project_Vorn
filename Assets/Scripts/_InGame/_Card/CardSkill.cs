@@ -307,6 +307,17 @@ public abstract class CardSkill : MonoBehaviour
 
             case CardSkillTarget.InteractRangeTiles:
 
+                bool duplicateTargeting = _configurationData.duplicateTargeting;
+
+                if (duplicateTargeting == false)
+                {
+                    List<Tile> recentTargetingTiles = new(_card.tileTargeting.recentTargetingTiles);
+                    foreach (Tile targetedTile in recentTargetingTiles)
+                    {
+                        interactRangeTiles.Remove(targetedTile);
+                    }
+                }
+
                 for (int i = 0; i < targetingCount; i++)
                 {
                     if (interactRangeTiles.Count <= 0) return targetInteractables;
@@ -314,9 +325,10 @@ public abstract class CardSkill : MonoBehaviour
                     int randIndex = Random.Range(0, interactRangeTiles.Count);
                     targetInteractables.Add(interactRangeTiles[randIndex].CurrentOccupant_Interactable());
 
-                    if (_configurationData.duplicateTargeting) continue;
+                    if (duplicateTargeting) continue;
                     interactRangeTiles.RemoveAt(randIndex);
                 }
+
                 return targetInteractables;
         }
 

@@ -23,4 +23,4 @@ MonoBehaviour:
     _healthModifyValue: -1
     _interactRange: 1
     _targetSelectCount: 0
-  _movementRange: 1
+  _movementCoolTime: 1

@@ -124,14 +124,14 @@ ScriptedImporter:
   animatedSpriteImportData:
   - name: CardContents
     originalName: 
-    pivot: {x: 0.49180326, y: -0.016129032}
+    pivot: {x: 0.49462363, y: -0.016129032}
     alignment: 9
     border: {x: 0, y: 0, z: 0, w: 0}
     rect:
       serializedVersion: 2
       x: 4
       y: 4
-      width: 61
+      width: 93
       height: 62
     spriteID: e4f4f895a21114ed29cae1f754ba8f99
     spriteBone: []
@@ -162,7 +162,7 @@ ScriptedImporter:
       cellRect:
         x: 2
         y: 1
-        width: 61
+        width: 93
         height: 62
       spriteId: e4f4f895a21114ed29cae1f754ba8f99
     linkedCells: []
@@ -183,5 +183,5 @@ ScriptedImporter:
   generatePhysicsShape: 0
   secondarySpriteTextures: []
   spritePackingTag: 
-  canvasSize: {x: 64, y: 64}
+  canvasSize: {x: 96, y: 64}
   previousTextureSize: {x: 128, y: 128}

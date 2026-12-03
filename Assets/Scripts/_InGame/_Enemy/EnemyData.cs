@@ -11,10 +11,12 @@ public class EnemyData
     private InteractionData _currentData;
     public InteractionData currentData => _currentData;
 
-    private int _movementRange;
-    public int movementRange => _movementRange;
 
-    // destroyed card list ?
+    private int _movementCoolTime;
+    public int movementCoolTime => _movementCoolTime;
+
+    private int _currentMovementCoolTime;
+    public int currentMovementCoolTime => _currentMovementCoolTime;
 
 
     // New
@@ -22,6 +24,27 @@ public class EnemyData
     {
         _enemyScrObj = setEnemy;
         _currentData = new(setEnemy.interactionData);
-        _movementRange = setEnemy.movementRange;
+
+        _movementCoolTime = setEnemy.movementCoolTime;
+        _currentMovementCoolTime = 0;
+    }
+
+
+    // Movement Data
+    public void Update_MovementCoolTime(int updateValue)
+    {
+        _movementCoolTime = updateValue;
+    }
+
+    public bool Update_MovementAvailable()
+    {
+        if (_currentMovementCoolTime <= 0)
+        {
+            _currentMovementCoolTime = _movementCoolTime;
+            return true;
+        }
+
+        _currentMovementCoolTime--;
+        return false;
     }
 }

@@ -169,8 +169,10 @@ public class Enemy : MonoBehaviour, ISubscriptionHandler, IInteractable
     {
         return TauntCard_TargetTile() ?? Condition_TargetTile() ?? Hero_TargetTile();
     }
-    private void Moveto_TargetTile()
+    private void Moveto_TargetTile(bool movementAvailable)
     {
+        if (movementAvailable == false) return;
+
         TileManager tileManager = GameManager.instance.tileManager;
 
         Tile currentTile = _movement.currentTile;
@@ -316,9 +318,6 @@ public class Enemy : MonoBehaviour, ISubscriptionHandler, IInteractable
     }
     public IEnumerator Run_EndTurnActions()
     {
-        _healthBar.Toggle_ValueBox(true);
-        _modifyIndicator.gameObject.SetActive(true);
-
         InteractionData enemyInteractionData = _data.currentData;
 
 
@@ -359,16 +358,18 @@ public class Enemy : MonoBehaviour, ISubscriptionHandler, IInteractable
         }
 
 
+        _healthBar.Toggle_ValueBox(true);
+        _modifyIndicator.gameObject.SetActive(true);
+
+
         // movement
         yield return _preMovementSkillBus.RunSequential_DelayBusEvents();
 
-        int movementRange = _data.movementRange;
-        for (int i = 0; i < movementRange; i++)
-        {
-            Moveto_TargetTile();
-            while (_movement.movementCoroutine != null) yield return null;
-        }
+        Moveto_TargetTile(_data.Update_MovementAvailable());
+        while (_movement.movementCoroutine != null) yield return null;
 
+
+        // damage & skill
         IInteractable damageTarget = DamageTarget_Interactable(out Tile damageTargetTile); // damaging interactable
         _damagingTile = damageTargetTile;
 

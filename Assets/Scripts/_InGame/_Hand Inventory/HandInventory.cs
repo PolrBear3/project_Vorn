@@ -429,7 +429,7 @@ public class HandInventory : MonoBehaviour, ISubscriptionHandler
             return false;
         }
 
-        if (cardManager.PlaceCard_OnTile(dragCardData, manager.tileManager.hoveringTile) == false) return false;
+        if (cardManager.PlaceCard_OnTile(dragCardData, manager.tileManager.hoveringTile) == null) return false;
         heroManager.Modify_CurrentManaCount(-cardManaCost);
 
         manager.cursor.Drop_Card();

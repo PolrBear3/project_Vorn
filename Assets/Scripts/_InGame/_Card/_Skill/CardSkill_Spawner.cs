@@ -29,9 +29,14 @@ public class CardSkill_Spawner : CardSkill
 
         for (int i = 0; i < spawnTiles.Count; i++)
         {
-            cardManager.PlaceCard_OnTile(new(SpawnCard(), true), spawnTiles[i]);
+            Card_ScrObj spawnCard = SpawnCard();
+            if (spawnCard == null) continue;
+
+            CardData spawnCardData = new(spawnCard, true);
+            spawnCardData.currentData.Track_VariantCount(card.data.currentData);
+
+            cardManager.PlaceCard_OnTile(spawnCardData, spawnTiles[i]);
             yield return new WaitForSeconds(_spawnDelayTime);
         }
-        yield break;
     }
 }

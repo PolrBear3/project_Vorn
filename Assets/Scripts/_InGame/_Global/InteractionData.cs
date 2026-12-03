@@ -18,6 +18,11 @@ public interface IInteractable
 [System.Serializable]
 public class InteractionData
 {
+    // Spawn Variant Count
+    [ES3Serializable] private int _variantCount;
+    public int variantCount => _variantCount;
+
+
     // End Turn Count
     [ES3Serializable] private int _turnCount;
     public int turnCount => _turnCount;
@@ -81,6 +86,7 @@ public class InteractionData
     // New
     public InteractionData(InteractionData newData)
     {
+        _variantCount = 0;
         _turnCount = newData._turnCount;
 
         _maxHealth = newData._maxHealth;
@@ -117,6 +123,12 @@ public class InteractionData
     }
 
 
+    public void Track_VariantCount(InteractionData rootData)
+    {
+        if (rootData == null) return;
+
+        _variantCount = rootData.variantCount + 1;
+    }
     public void Track_TurnCount()
     {
         _turnCount++;

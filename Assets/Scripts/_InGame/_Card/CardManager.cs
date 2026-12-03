@@ -206,21 +206,21 @@ public class CardManager : MonoBehaviour, ISubscriptionHandler
 
 
     // Cards
-    public bool PlaceCard_OnTile(CardData placeCardData, Tile placeTile)
+    public Card PlaceCard_OnTile(CardData placeCardData, Tile placeTile)
     {
-        if (placeTile == null || placeTile.currentOccupant != null) return false;
+        if (placeTile == null || placeTile.currentOccupant != null) return null;
 
         Card_ScrObj placingCard = placeCardData?.cardScrObj;
-        if (placingCard == null) return false;
+        if (placingCard == null) return null;
 
         GameObject cardPrefab = placingCard.placePrefab;
-        if (cardPrefab == null) return false;
+        if (cardPrefab == null) return null;
 
         GameObject placeCardObj = Instantiate(cardPrefab, placeTile.transform.position, Quaternion.identity);
         if (placeCardObj.TryGetComponent(out Card card) == false)
         {
             Destroy(placeCardObj);
-            return false;
+            return null;
         }
 
         placeCardObj.transform.SetParent(transform);
@@ -232,7 +232,7 @@ public class CardManager : MonoBehaviour, ISubscriptionHandler
         StartCoroutine(card.placeUpdateActionBus.RunSequential_DelayBusEvents());
 
         Hover_PlacedCard();
-        return true;
+        return card;
     }
 
 

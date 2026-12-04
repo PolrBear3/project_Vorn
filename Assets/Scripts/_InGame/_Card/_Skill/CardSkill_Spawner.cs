@@ -5,8 +5,12 @@ using UnityEngine;
 public class CardSkill_Spawner : CardSkill
 {
     [Space(40)]
+    [SerializeField] private bool _addToBuiltDeck;
+
+    [Space(10)]
     [SerializeField][Range(0, 10)] private int _spawnCount;
     [SerializeField] private Card_ScrObj[] _spawnCards;
+
 
     private const float _spawnDelayTime = 0.4f;
 
@@ -24,7 +28,11 @@ public class CardSkill_Spawner : CardSkill
     // CardSkill
     public override IEnumerator Activate_Skill()
     {
-        CardManager cardManager = GameManager.instance.cardManager;
+        GameManager manager = GameManager.instance;
+
+        CardManager cardManager = manager.cardManager;
+        DeckBuild_Data deckBuildData = manager.deckBuildManager.data;
+
         List<Tile> spawnTiles = SpawnTarget_Tiles(_spawnCount);
 
         for (int i = 0; i < spawnTiles.Count; i++)
@@ -32,10 +40,13 @@ public class CardSkill_Spawner : CardSkill
             Card_ScrObj spawnCard = SpawnCard();
             if (spawnCard == null) continue;
 
-            CardData spawnCardData = new(spawnCard, true);
+            CardData spawnCardData = new(spawnCard, !_addToBuiltDeck);
             spawnCardData.currentData.Track_VariantCount(card.data.currentData);
 
-            cardManager.PlaceCard_OnTile(spawnCardData, spawnTiles[i]);
+            Card placedCard = cardManager.PlaceCard_OnTile(spawnCardData, spawnTiles[i]);
+            if (placedCard == null) continue;
+
+            deckBuildData.AddCard_toBuiltDeck(_addToBuiltDeck ? spawnCard : null, 1);
             yield return new WaitForSeconds(_spawnDelayTime);
         }
     }

@@ -59,6 +59,5 @@ public class CardSkill_CardRemover : CardSkill
             data.Update_CurrentHealth(0, out int modifiedValue);
             yield return dataController.Handle_HealthUpdate(modifiedValue);
         }
-        yield break;
     }
 }

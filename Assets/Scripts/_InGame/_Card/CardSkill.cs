@@ -18,7 +18,6 @@ public enum CardSkillTarget
     CurrentTile,
     TargetingTile,
     TargetingTiles,
-    InteractRangeTile,
     InteractRangeTiles
 }
 
@@ -135,17 +134,6 @@ public abstract class CardSkill : MonoBehaviour
                 break;
 
 
-            case CardSkillTarget.InteractRangeTile:
-
-                int rangeTileCount = interactRangeTiles.Count;
-                if (rangeTileCount <= 0) break;
-
-                int randIndex = Random.Range(0, rangeTileCount);
-
-                currentTargetTiles.Add(interactRangeTiles[randIndex]);
-                break;
-
-
             case CardSkillTarget.InteractRangeTiles:
 
                 currentTargetTiles = interactRangeTiles;
@@ -198,17 +186,6 @@ public abstract class CardSkill : MonoBehaviour
                 return currentTargetTiles;
 
 
-            case CardSkillTarget.InteractRangeTile:
-
-                if (interactRangeTiles.Count <= 0) return interactRangeTiles;
-
-                List<Tile> interactRangeTile = new()
-                {
-                    interactRangeTiles[UnityEngine.Random.Range(0, interactRangeTiles.Count)]
-                };
-                return interactRangeTile;
-
-
             case CardSkillTarget.InteractRangeTiles:
 
                 int removeCount = interactRangeTiles.Count - Mathf.Min(spawnCount, interactRangeTiles.Count);
@@ -257,15 +234,6 @@ public abstract class CardSkill : MonoBehaviour
                     targetInteractables.Add(tile.CurrentOccupant_Interactable());
                 }
                 return targetInteractables;
-
-
-            case CardSkillTarget.InteractRangeTile:
-
-                int rangeTileCount = interactRangeTiles.Count;
-                if (rangeTileCount <= 0) return targetInteractables;
-
-                targetInteractables.Add(interactRangeTiles[Random.Range(0, rangeTileCount)].CurrentOccupant_Interactable());
-                return targetInteractables;
         }
 
 
@@ -294,14 +262,6 @@ public abstract class CardSkill : MonoBehaviour
                     if (targetInteractables.Count >= targetingCount) break;
                     targetInteractables.Add(currentTargetTiles[i].CurrentOccupant_Interactable());
                 }
-                return targetInteractables;
-
-
-            case CardSkillTarget.InteractRangeTile:
-
-                if (interactRangeTiles.Count <= 0) return targetInteractables;
-
-                targetInteractables.Add(interactRangeTiles[Random.Range(0, interactRangeTiles.Count)].CurrentOccupant_Interactable());
                 return targetInteractables;
 
 

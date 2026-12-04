@@ -54,4 +54,9 @@ public class CardData
     {
         _drawPrioritized = toggle;
     }
+
+    public void Toggle_GeneratedState(bool toggle)
+    {
+        _isGenerated = toggle;
+    }
 }

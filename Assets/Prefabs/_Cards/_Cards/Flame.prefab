@@ -58,7 +58,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4373037325833083918, guid: cae35370ec70f430d831db32732cc2b6, type: 3}
       propertyPath: _skillDatas.Array.data[0]._target
-      value: 4
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 4373037325833083918, guid: cae35370ec70f430d831db32732cc2b6, type: 3}
       propertyPath: _skillDatas.Array.data[1]._target
@@ -66,7 +66,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4373037325833083918, guid: cae35370ec70f430d831db32732cc2b6, type: 3}
       propertyPath: _skillDatas.Array.data[2]._target
-      value: 4
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 4373037325833083918, guid: cae35370ec70f430d831db32732cc2b6, type: 3}
       propertyPath: _skillDatas.Array.data[0]._trigger
@@ -107,7 +107,7 @@ PrefabInstance:
     - target: {fileID: 4373037325833083918, guid: cae35370ec70f430d831db32732cc2b6, type: 3}
       propertyPath: _skillDatas.Array.data[2]._cardSkills.Array.data[0]
       value: 
-      objectReference: {fileID: 931701103625427734}
+      objectReference: {fileID: 4449718102454821108}
     - target: {fileID: 5745818195482502680, guid: cae35370ec70f430d831db32732cc2b6, type: 3}
       propertyPath: m_Name
       value: Flame
@@ -124,7 +124,7 @@ PrefabInstance:
       addedObject: {fileID: 283460013261283037}
     - targetCorrespondingSourceObject: {fileID: 5745818195482502680, guid: cae35370ec70f430d831db32732cc2b6, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 931701103625427734}
+      addedObject: {fileID: 4449718102454821108}
   m_SourcePrefab: {fileID: 100100000, guid: cae35370ec70f430d831db32732cc2b6, type: 3}
 --- !u!1 &8212762954983085749 stripped
 GameObject:
@@ -172,7 +172,7 @@ MonoBehaviour:
   _currentTileConditions: []
   _candidateTargetTileConditions: []
   _targetCards: []
---- !u!114 &931701103625427734
+--- !u!114 &4449718102454821108
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -189,8 +189,10 @@ MonoBehaviour:
     _activationDelayTurnCount: 0
     _includeCurrentTile: 0
     _duplicateTargeting: 0
-  _currentTileConditions: []
+  _currentTileConditions:
+  - {fileID: 11400000, guid: e52f3998312ad498db0e1ceeeef6f560, type: 2}
   _candidateTargetTileConditions: []
+  _addToBuiltDeck: 0
   _spawnCount: 1
   _spawnCards:
   - {fileID: 11400000, guid: c9155632de29f4735a20b500c385b25f, type: 2}

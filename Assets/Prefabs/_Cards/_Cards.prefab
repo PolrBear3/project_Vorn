@@ -369,7 +369,7 @@ GameObject:
   - component: {fileID: 1441753937466206074}
   - component: {fileID: 4373037325833083918}
   m_Layer: 0
-  m_Name: _Card
+  m_Name: _Cards
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

@@ -58,7 +58,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4373037325833083918, guid: cae35370ec70f430d831db32732cc2b6, type: 3}
       propertyPath: _skillDatas.Array.data[0]._target
-      value: 4
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 4373037325833083918, guid: cae35370ec70f430d831db32732cc2b6, type: 3}
       propertyPath: _skillDatas.Array.data[1]._target
@@ -139,8 +139,6 @@ MonoBehaviour:
     _duplicateTargeting: 0
   _currentTileConditions: []
   _candidateTargetTileConditions: []
-  _includeCurrentTile: 0
-  _duplicateTargeting: 0
   _targetingCount: 2
   _healthModifyValue: -1
 --- !u!114 &6349563125503032832
@@ -162,7 +160,5 @@ MonoBehaviour:
     _duplicateTargeting: 1
   _currentTileConditions: []
   _candidateTargetTileConditions: []
-  _includeCurrentTile: 1
-  _duplicateTargeting: 1
   _targetCards:
   - {fileID: 11400000, guid: 7f3bbefac230a43c5a95cc64773180d5, type: 2}

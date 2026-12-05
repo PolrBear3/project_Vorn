@@ -5,6 +5,7 @@ using UnityEngine;
 public class CardSkill_HeroModifier : CardSkill
 {
     [Space(40)]
+    [Space(10)]
     [SerializeField][Range(-100, 100)] private int _maxManaModifyValue;
     [SerializeField][Range(-100, 100)] private int _currentManaModifyValue;
 
@@ -17,16 +18,24 @@ public class CardSkill_HeroModifier : CardSkill
     {
         List<IInteractable> currentTargetInteractables = CurrentTarget_Interactables();
 
-        for (int i = 0; i < currentTargetInteractables.Count; i++)
+        foreach (IInteractable interactable in currentTargetInteractables)
         {
-            if (currentTargetInteractables[i] is not Hero hero) continue;
-            HeroData heroData = hero.data;
-
-            heroData.Update_MaxManaCount(heroData.maxManaCount + _maxManaModifyValue);
-            heroData.Update_CurrentManaCount(heroData.currentManaCount + _currentManaModifyValue);
-            heroData.Modify_MovementMana_MultiplyValue(_movementManaMultiplyModifyValue);
-
-            yield break;
+            ModifyHero();
         }
+        yield break;
+    }
+
+
+    // Hero Update
+    private void ModifyHero()
+    {
+        Hero spawnedHero = GameManager.instance.heroManager.spawnedHero;
+        if (spawnedHero == null) return;
+
+        HeroData heroData = spawnedHero.data;
+
+        heroData.Update_MaxManaCount(heroData.maxManaCount + _maxManaModifyValue);
+        heroData.Update_CurrentManaCount(heroData.currentManaCount + _currentManaModifyValue);
+        heroData.Modify_MovementMana_MultiplyValue(_movementManaMultiplyModifyValue);
     }
 }

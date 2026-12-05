@@ -43,6 +43,8 @@ public class Enemy : MonoBehaviour, ISubscriptionHandler, IInteractable
     public Tile damagingTile => _damagingTile;
 
 
+    private const float _actionDelayTime = 0.25f;
+
     private EventBus_Controller _spawnSkillBus = new();
     public EventBus_Controller spawnSkillBus => _spawnSkillBus;
 
@@ -215,7 +217,6 @@ public class Enemy : MonoBehaviour, ISubscriptionHandler, IInteractable
             damageTargetTile = tauntCard.placedTile;
             return tauntCard;
         }
-        if (tauntCard != null) return null; // restrict damaging if taunt cards are not in range
 
         // hero
         Hero currentHero = manager.heroManager.spawnedHero;
@@ -360,6 +361,8 @@ public class Enemy : MonoBehaviour, ISubscriptionHandler, IInteractable
 
         _healthBar.Toggle_ValueBox(true);
         _modifyIndicator.gameObject.SetActive(true);
+
+        yield return new WaitForSeconds(_actionDelayTime);
 
 
         // movement

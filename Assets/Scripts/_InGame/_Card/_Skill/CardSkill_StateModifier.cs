@@ -5,9 +5,6 @@ using UnityEngine;
 public class CardSkill_StateModifier : CardSkill
 {
     [Space(40)]
-    [SerializeField][Range(0, 100)] private int _targetingCount;
-
-    [Space(20)]
     [SerializeField] private InteractableState[] _statesToAdd;
     [SerializeField] private InteractableState[] _statesToRemove;
 
@@ -15,7 +12,7 @@ public class CardSkill_StateModifier : CardSkill
     // CardSkill
     public override IEnumerator Activate_Skill()
     {
-        List<IInteractable> targetInteractables = CurrentTarget_Interactables(_targetingCount);
+        List<IInteractable> targetInteractables = CurrentTargetCount_Interactables();
 
         for (int i = 0; i < targetInteractables.Count; i++)
         {

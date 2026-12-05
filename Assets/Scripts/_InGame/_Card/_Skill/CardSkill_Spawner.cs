@@ -6,9 +6,6 @@ public class CardSkill_Spawner : CardSkill
 {
     [Space(40)]
     [SerializeField] private bool _addToBuiltDeck;
-
-    [Space(10)]
-    [SerializeField][Range(0, 10)] private int _spawnCount;
     [SerializeField] private Card_ScrObj[] _spawnCards;
 
 
@@ -33,7 +30,7 @@ public class CardSkill_Spawner : CardSkill
         CardManager cardManager = manager.cardManager;
         DeckBuild_Data deckBuildData = manager.deckBuildManager.data;
 
-        List<Tile> spawnTiles = SpawnTarget_Tiles(_spawnCount);
+        List<Tile> spawnTiles = SpawnTarget_Tiles();
 
         for (int i = 0; i < spawnTiles.Count; i++)
         {

@@ -210,7 +210,7 @@ public class Card : MonoBehaviour, ISubscriptionHandler, ITileTargeting, IIntera
         for (int i = 0; i < targetingTiles.Count; i++)
         {
             Tile tile = targetingTiles[i];
-            if (CustomData_Utility.Conditions_ActivateAvailable(new(tile, this), _eachTargetingTileConditions) == false) continue;
+            if (CustomData_Utility.Conditions_ActivateAvailable(new(tile, tile.CurrentOccupant_Interactable()), _eachTargetingTileConditions) == false) continue;
 
             _actionTargetingTile = tile;
 

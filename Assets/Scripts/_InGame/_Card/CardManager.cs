@@ -74,7 +74,7 @@ public class CardManager : MonoBehaviour, ISubscriptionHandler
         EventBus_Controller endTurnBus = stageManager.endTurnEventBus;
 
         endTurnBus.Register(CardPlace_ActionRunning);
-        endTurnBus.Register(2, Run_CardActions);
+        endTurnBus.Register(1, Run_CardActions);
 
         endTurnBus.Register(0, _placedCardHoverToolTip.UnToggle);
         endTurnBus.OnSequentialDelayFinish += Hover_PlacedCard;

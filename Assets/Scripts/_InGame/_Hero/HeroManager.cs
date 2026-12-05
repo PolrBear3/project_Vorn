@@ -75,9 +75,9 @@ public class HeroManager : MonoBehaviour, ISaveLoadable, ISubscriptionHandler
         endTurnBus.Register(Hero_Unavailable);
         endTurnBus.Register(_heroDeathEventBus.DelayBus_Running);
 
-        endTurnBus.Register(0, Refill_CurrentManaCount);
-        endTurnBus.Register(1, Run_HeroActions);
-        endTurnBus.Register(6, EndStage_OnHeroDeath);
+        endTurnBus.Register(0, Run_HeroActions);
+        endTurnBus.Register(5, EndStage_OnHeroDeath);
+        endTurnBus.Register(6, Refill_CurrentManaCount);
 
         TileManager tileManager = manager.tileManager;
         EventBus_Controller tileHoverEventBus = tileManager.tileHoverEventBus;

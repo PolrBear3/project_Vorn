@@ -106,6 +106,7 @@ MonoBehaviour:
     _activationDelayTurnCount: 0
     _includeCurrentTile: 0
     _duplicateTargeting: 0
+    _targetingCount: 2
   _currentTileConditions: []
   _candidateTargetTileConditions: []
   _targetingCount: 2

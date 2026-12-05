@@ -5,7 +5,6 @@ using UnityEngine;
 public class CardSkill_HealthModifier : CardSkill
 {
     [Space(40)]
-    [SerializeField][Range(0, 10)] private int _targetingCount;
     [SerializeField][Range(-100, 100)] private int _healthModifyValue;
 
 
@@ -13,7 +12,7 @@ public class CardSkill_HealthModifier : CardSkill
     public override IEnumerator Activate_Skill()
     {
         InteractionData currentCardData = card.data.currentData;
-        List<IInteractable> targetInteractables = CurrentTarget_Interactables(_targetingCount);
+        List<IInteractable> targetInteractables = CurrentTargetCount_Interactables();
 
         for (int i = 0; i < targetInteractables.Count; i++)
         {

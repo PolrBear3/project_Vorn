@@ -125,10 +125,9 @@ MonoBehaviour:
     _activationDelayTurnCount: 0
     _includeCurrentTile: 1
     _duplicateTargeting: 0
+    _targetingCount: 0
   _currentTileConditions: []
   _candidateTargetTileConditions: []
-  _includeCurrentTile: 1
-  _duplicateTargeting: 0
   _targetCards:
   - {fileID: 11400000, guid: 6818cd97f417a48d19a122da45c046a7, type: 2}
 --- !u!114 &3831921599836710964
@@ -148,8 +147,7 @@ MonoBehaviour:
     _activationDelayTurnCount: 0
     _includeCurrentTile: 0
     _duplicateTargeting: 0
+    _targetingCount: 1
   _currentTileConditions: []
   _candidateTargetTileConditions: []
-  _includeCurrentTile: 0
-  _duplicateTargeting: 0
   _drawAmount: 1

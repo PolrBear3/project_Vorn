@@ -19,8 +19,9 @@ MonoBehaviour:
   _placePrefab: {fileID: 404338581475127984, guid: 697c15a64e6ec4737b346334b0bf94d5, type: 3}
   _interactionData:
     _maxHealth: 1
-    _states: 
+    _setStates: 
     _healthModifyValue: 0
     _interactRange: 1
     _targetSelectCount: 0
-  _manaCost: 1
+  _drawPrioritized: 0
+  _manaCost: 0

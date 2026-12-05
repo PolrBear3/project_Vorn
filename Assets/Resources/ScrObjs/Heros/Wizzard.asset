@@ -19,7 +19,7 @@ MonoBehaviour:
   _spawnOffset: {x: 0, y: 0.625}
   _interactionData:
     _maxHealth: 10
-    _states: 
+    _setStates: 
     _healthModifyValue: 0
     _interactRange: 0
     _targetSelectCount: 1
@@ -30,4 +30,5 @@ MonoBehaviour:
   _deckUpdateSelectCount: 3
   _proprietaryCards:
   - {fileID: 11400000, guid: d514246c14b7048a29e5c4ede601e6c0, type: 2}
+  - {fileID: 11400000, guid: 722d2788e71c44649a0902df0eb3ac7e, type: 2}
   _movementManaCost: 1

@@ -119,7 +119,7 @@ public class HandInventory : MonoBehaviour, ISubscriptionHandler
         EventBus_Controller endTurnEventBus = stageManager.endTurnEventBus;
 
         endTurnEventBus.Register(0, Return_DraggingCard);
-        endTurnEventBus.Register(5, DrawCard);
+        endTurnEventBus.Register(4, DrawCard);
     }
 
     public void UnSubscribe_All()
@@ -320,7 +320,7 @@ public class HandInventory : MonoBehaviour, ISubscriptionHandler
     }
 
 
-    private IEnumerator DrawCard(int drawCount)
+    public IEnumerator DrawCard(int drawCount)
     {
         if (_drawCardFromDeck.RunCondition_Available() == false) yield break;
 

@@ -137,9 +137,9 @@ MonoBehaviour:
     _activationDelayTurnCount: 0
     _includeCurrentTile: 0
     _duplicateTargeting: 0
+    _targetingCount: 2
   _currentTileConditions: []
   _candidateTargetTileConditions: []
-  _targetingCount: 2
   _healthModifyValue: -1
 --- !u!114 &6349563125503032832
 MonoBehaviour:
@@ -157,8 +157,8 @@ MonoBehaviour:
     _maxActivationCount: 0
     _activationDelayTurnCount: 0
     _includeCurrentTile: 1
-    _duplicateTargeting: 1
+    _duplicateTargeting: 0
+    _targetingCount: 0
   _currentTileConditions: []
   _candidateTargetTileConditions: []
-  _targetCards:
-  - {fileID: 11400000, guid: 7f3bbefac230a43c5a95cc64773180d5, type: 2}
+  _targetCards: []

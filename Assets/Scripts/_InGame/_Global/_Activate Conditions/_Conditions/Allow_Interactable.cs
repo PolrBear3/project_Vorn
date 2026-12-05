@@ -27,7 +27,7 @@ public class Allow_Interactable : ActivateCondition_ScrObj
     // Data
     private bool CardMatch(IInteractable interactable)
     {
-        if (_cards.Length <= 0) return true;
+        if (_cards.Length <= 0) return false;
         if (interactable is not Card card) return false;
 
         Card_ScrObj placedCard = card.data.cardScrObj;
@@ -40,7 +40,7 @@ public class Allow_Interactable : ActivateCondition_ScrObj
     }
     private bool EnemyMatch(IInteractable interactable)
     {
-        if (_enemies.Length <= 0) return true;
+        if (_enemies.Length <= 0) return false;
         if (interactable is not Enemy enemy) return false;
 
         Enemy_ScrObj spawnedEnemy = enemy.data.enemyScrObj;

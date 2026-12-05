@@ -44,12 +44,17 @@ public class CardSkill_ConfigurationData : Skill_ConfigurationData
 
     [SerializeField] private bool _duplicateTargeting;
     public bool duplicateTargeting => _duplicateTargeting;
+
+    [Space(10)]
+    [SerializeField][Range(0, 100)] private int _targetingCount;
+    public int targetingCount => _targetingCount;
 }
 
 public abstract class CardSkill : MonoBehaviour
 {
     [Space(10)]
     [SerializeField] private CardSkill_ConfigurationData _configurationData;
+    public CardSkill_ConfigurationData configurationData => _configurationData;
 
     [Space(20)]
     [Tooltip("Condition for triggering the skill.")]
@@ -89,6 +94,7 @@ public abstract class CardSkill : MonoBehaviour
 
         return interactRangeTiles;
     }
+
     public List<Tile> CurrentTarget_Tiles()
     {
         List<Tile> currentTargetTiles = new();
@@ -142,10 +148,9 @@ public abstract class CardSkill : MonoBehaviour
 
         return currentTargetTiles;
     }
-
-    public List<Tile> SpawnTarget_Tiles(int spawnCount)
+    public List<Tile> SpawnTarget_Tiles()
     {
-        if (spawnCount <= 0) return new();
+        int targetingCount = _configurationData.targetingCount;
 
 
         List<Tile> currentTargetTiles = CurrentTarget_Tiles();
@@ -180,7 +185,7 @@ public abstract class CardSkill : MonoBehaviour
 
                 for (int i = currentTargetTiles.Count - 1; i >= 0; i--)
                 {
-                    if (currentTargetTiles.Count <= spawnCount) break;
+                    if (currentTargetTiles.Count <= targetingCount) break;
                     currentTargetTiles.RemoveAt(i);
                 }
                 return currentTargetTiles;
@@ -188,7 +193,7 @@ public abstract class CardSkill : MonoBehaviour
 
             case CardSkillTarget.InteractRangeTiles:
 
-                int removeCount = interactRangeTiles.Count - Mathf.Min(spawnCount, interactRangeTiles.Count);
+                int removeCount = interactRangeTiles.Count - Mathf.Min(targetingCount, interactRangeTiles.Count);
 
                 for (int i = 0; i < removeCount; i++)
                 {
@@ -221,7 +226,6 @@ public abstract class CardSkill : MonoBehaviour
         List<IInteractable> targetInteractables = new();
 
 
-        List<Tile> interactRangeTiles = OccupantTiles(InteractRange_Tiles());
         List<Tile> currentTargetTiles = OccupantTiles(CurrentTarget_Tiles());
 
 
@@ -243,10 +247,10 @@ public abstract class CardSkill : MonoBehaviour
         }
         return targetInteractables;
     }
-    public List<IInteractable> CurrentTarget_Interactables(int targetingCount)
+    public List<IInteractable> CurrentTargetCount_Interactables()
     {
+        int targetingCount = _configurationData.targetingCount;
         List<IInteractable> targetInteractables = new();
-        if (targetingCount <= 0) return targetInteractables;
 
 
         List<Tile> interactRangeTiles = OccupantTiles(InteractRange_Tiles());

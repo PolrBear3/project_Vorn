@@ -124,14 +124,14 @@ ScriptedImporter:
   animatedSpriteImportData:
   - name: Cards
     originalName: 
-    pivot: {x: 0.6103896, y: -0.012820514}
+    pivot: {x: 0.5, y: -0.012820514}
     alignment: 9
     border: {x: 0, y: 0, z: 0, w: 0}
     rect:
       serializedVersion: 2
       x: 4
       y: 4
-      width: 77
+      width: 94
       height: 78
     spriteID: c4c8c09a3879648bd9d7aebd693a612f
     spriteBone: []
@@ -162,7 +162,7 @@ ScriptedImporter:
       cellRect:
         x: 1
         y: 1
-        width: 77
+        width: 94
         height: 78
       spriteId: c4c8c09a3879648bd9d7aebd693a612f
     linkedCells: []

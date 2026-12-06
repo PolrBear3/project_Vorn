@@ -6,6 +6,8 @@ public static class CustomData_Utility
 {
     public static bool Conditions_ActivateAvailable(ActivateCondition_Data data, ActivateCondition_ScrObj[] conditions)
     {
+        if (conditions.Length <= 0) return true;
+
         for (int i = 0; i < conditions.Length; i++)
         {
             ActivateCondition_ScrObj condition = conditions[i];

@@ -283,6 +283,91 @@ public class EnemyManager : MonoBehaviour, ISubscriptionHandler
     }
 
 
+    // Target Tiles (Codex Version)
+    private int TargetTile_PathDistance(Tile startingTile, Tile targetTile)
+    {
+        TileManager tileManager = GameManager.instance.tileManager;
+        if (targetTile.currentOccupant == null)
+        {
+            int distance = tileManager.PathFind_RouteTiles(startingTile, targetTile).Count;
+            return distance > 0 ? distance : int.MaxValue;
+        }
+
+        int closestDistance = int.MaxValue;
+        foreach (Tile approachTile in tileManager.PivotSurrounding_Tiles(targetTile))
+        {
+            if (approachTile == startingTile) return 0;
+            if (approachTile.currentOccupant != null) continue;
+
+            int distance = tileManager.PathFind_RouteTiles(startingTile, approachTile).Count;
+            if (distance > 0 && distance < closestDistance) closestDistance = distance;
+        }
+        return closestDistance;
+    }
+    private void AssignClosest_TargetTiles(List<Enemy> availableEnemies, List<Tile> targetTiles, bool checkConditions, Dictionary<Enemy, Tile> assignedDatas, HashSet<Tile> assignedTiles)
+    {
+        // Calculate each eligible pair once, then reserve the closest pairs first.
+        List<(Enemy enemy, Tile tile, int distance)> pairs = new();
+        foreach (Enemy enemy in availableEnemies)
+        {
+            if (checkConditions && enemy.targetTileConditions.Length <= 0) continue;
+
+            foreach (Tile tile in targetTiles)
+            {
+                if (tile == null || tile == enemy.movement.currentTile || assignedTiles.Contains(tile)) continue;
+
+                IInteractable target = tile.CurrentOccupant_Interactable();
+                if (target != null && target.interactionDataUpdater.targetData.currentHealth <= 0) continue;
+                if (checkConditions && CustomData_Utility.Conditions_ActivateAvailable(
+                    new(tile, target), enemy.targetTileConditions) == false) continue;
+
+                int distance = TargetTile_PathDistance(enemy.movement.currentTile, tile);
+                if (distance == int.MaxValue) continue;
+                pairs.Add((enemy, tile, distance));
+            }
+        }
+
+        // Stable tie-breaking follows enemy order, then target-tile order.
+        while (pairs.Count > 0)
+        {
+            int closestIndex = 0;
+            for (int i = 1; i < pairs.Count; i++)
+            {
+                if (pairs[i].distance < pairs[closestIndex].distance) closestIndex = i;
+            }
+
+            var closest = pairs[closestIndex];
+            assignedDatas.Add(closest.enemy, closest.tile);
+            assignedTiles.Add(closest.tile);
+            availableEnemies.Remove(closest.enemy);
+            pairs.RemoveAll(pair => pair.enemy == closest.enemy || pair.tile == closest.tile);
+        }
+    }
+
+    public Dictionary<Enemy, Tile> Enemy_TileTargeting_Datas()
+    {
+        Dictionary<Enemy, Tile> assignedDatas = new();
+        List<Enemy> availableEnemies = new(_spawnedEnemies);
+        availableEnemies.RemoveAll(enemy => enemy == null || enemy.movement.currentTile == null ||
+            enemy.data.currentData.currentHealth <= 0);
+
+        GameManager manager = GameManager.instance;
+        List<Tile> tauntTiles = new();
+        foreach (Card card in manager.cardManager.placedCards)
+        {
+            if (card == null || card.placedTile == null || card.data.currentData.currentHealth <= 0) continue;
+            if (card.data.currentData.Has_State(InteractableState.Taunt) == false) continue;
+            tauntTiles.Add(card.placedTile);
+        }
+
+        HashSet<Tile> assignedTiles = new();
+        AssignClosest_TargetTiles(availableEnemies, tauntTiles, false, assignedDatas, assignedTiles);
+        AssignClosest_TargetTiles(availableEnemies, manager.tileManager.tiles, true, assignedDatas, assignedTiles);
+
+        return assignedDatas;
+    }
+
+
     // Actions
     private IEnumerator Run_EnemyActions()
     {

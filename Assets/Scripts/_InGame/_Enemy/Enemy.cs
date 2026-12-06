@@ -30,6 +30,7 @@ public class Enemy : MonoBehaviour, ISubscriptionHandler, IInteractable
 
     [Tooltip("Condition for target tile to move to when there are no taunt cards placed.")]
     [SerializeField] private ActivateCondition_ScrObj[] _targetTileConditions;
+    public ActivateCondition_ScrObj[] targetTileConditions => _targetTileConditions;
 
     [Space(20)]
     [SerializeField] private EnemySkill_TriggerData[] _skillDatas;
@@ -124,39 +125,6 @@ public class Enemy : MonoBehaviour, ISubscriptionHandler, IInteractable
 
 
     // Movement
-    private Tile TauntCard_TargetTile()
-    {
-        GameManager manager = GameManager.instance;
-
-        Tile currentTile = _movement.currentTile;
-        List<Card> closestCards = manager.cardManager.TileClosest_PlacedCards(currentTile);
-
-        if (closestCards.Count <= 0) return null;
-
-        for (int i = 0; i < closestCards.Count; i++)
-        {
-            Card card = closestCards[i];
-
-            if (card.data.currentData.Has_State(InteractableState.Taunt) == false) continue;
-            return card.placedTile;
-        }
-        return null;
-    }
-    private Tile Condition_TargetTile()
-    {
-        if (_targetTileConditions.Length <= 0) return null;
-
-        List<Tile> targetTiles = GameManager.instance.tileManager.CloseSorted_Tiles(_movement.currentTile);
-
-        for (int i = 0; i < targetTiles.Count; i++)
-        {
-            Tile targetTile = targetTiles[i];
-
-            if (CustomData_Utility.Conditions_ActivateAvailable(new(targetTile, targetTile.CurrentOccupant_Interactable()), _targetTileConditions) == false) continue;
-            return targetTile;
-        }
-        return null;
-    }
     private Tile Hero_TargetTile()
     {
         GameManager manager = GameManager.instance;
@@ -166,11 +134,12 @@ public class Enemy : MonoBehaviour, ISubscriptionHandler, IInteractable
 
         return currentHero.movement.currentTile;
     }
-
     public Tile TargetTile()
     {
-        return TauntCard_TargetTile() ?? Condition_TargetTile() ?? Hero_TargetTile();
+        Dictionary<Enemy, Tile> targetTileDatas = GameManager.instance.enemyManager.Enemy_TileTargeting_Datas();
+        return targetTileDatas.ContainsKey(this) ? targetTileDatas[this] : Hero_TargetTile();
     }
+
     private void Moveto_TargetTile(bool movementAvailable)
     {
         if (movementAvailable == false) return;
@@ -197,44 +166,21 @@ public class Enemy : MonoBehaviour, ISubscriptionHandler, IInteractable
     {
         damageTargetTile = null;
 
-        // condition target tile check
-        if (Condition_TargetTile() != null) return null;
-
-        GameManager manager = GameManager.instance;
-        CardManager cardManager = manager.cardManager;
-
-        Tile currentTile = _movement.currentTile;
-        Vector2 currentTilePos = currentTile.data.position;
+        Tile targetTile = TargetTile();
+        if (targetTile == null) return null;
 
         int interactRange = _data.currentData.interactRange;
+        int distance = Utility.Chebyshev_Distance(_movement.currentTile.data.position, targetTile.data.position);
 
-        // taunt card
-        Card tauntCard = cardManager.TileClosest_PlacedCard(currentTile, cardManager.TileClosest_PlacedCards(currentTile, InteractableState.Taunt));
-        bool tauntCardDamageable = tauntCard != null && Utility.Chebyshev_Distance(currentTilePos, tauntCard.placedTile.data.position) <= interactRange;
+        if (distance > interactRange) return null;
 
-        if (tauntCardDamageable)
-        {
-            damageTargetTile = tauntCard.placedTile;
-            return tauntCard;
-        }
+        IInteractable target = targetTile.CurrentOccupant_Interactable();
 
-        // hero
-        Hero currentHero = manager.heroManager.spawnedHero;
-        if (currentHero != null && Utility.Chebyshev_Distance(currentTilePos, currentHero.movement.currentTile.data.position) <= interactRange)
-        {
-            damageTargetTile = currentHero.movement.currentTile;
-            return currentHero;
-        }
+        if (target == null || ReferenceEquals(target, this)) return null;
+        if (target.interactionDataUpdater.targetData.currentHealth <= 0) return null;
 
-        // interact range card
-        Card damageCard = cardManager.TileClosest_PlacedCard(currentTile);
-        if (damageCard == null) return null;
-
-        int distanceToCard = Utility.Chebyshev_Distance(currentTilePos, damageCard.placedTile.data.position);
-        if (distanceToCard > interactRange) return null;
-
-        damageTargetTile = damageCard.placedTile;
-        return damageCard;
+        damageTargetTile = targetTile;
+        return target;
     }
     private int Damage_Interactable(IInteractable targetInteractable)
     {

@@ -34,7 +34,7 @@ PrefabInstance:
       objectReference: {fileID: 1848254784, guid: b548ee7a6c7ae400da33152279ccbab9, type: 3}
     - target: {fileID: 2898224727119453378, guid: b5539ac9bf8d24baabecdc4848927d01, type: 3}
       propertyPath: m_Name
-      value: Mini Bitter
+      value: Blood Reaver
       objectReference: {fileID: 0}
     - target: {fileID: 4000622285160984935, guid: b5539ac9bf8d24baabecdc4848927d01, type: 3}
       propertyPath: m_LocalPosition.x
@@ -101,9 +101,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b8124efce57da4381a7b7a8a76ce59d6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _triggerRepeatCount: 0
+  _configurationData:
+    _maxActivationCount: 0
+    _activationDelayTurnCount: 0
+    _includeCurrentTile: 0
+    _duplicateTargeting: 1
+    _targetingCount: 1
+    _activationCoolTime: 0
   _triggerConditions: []
+  _candidateTargetTileConditions: []
   _includeEnemies: 0
-  _duplicateTargeting: 0
+  _duplicateTargeting: 1
   _targetingCount: 1
   _healthModifyValue: -1

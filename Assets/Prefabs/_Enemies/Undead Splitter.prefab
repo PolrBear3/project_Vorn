@@ -50,7 +50,7 @@ PrefabInstance:
       objectReference: {fileID: -760610977, guid: b548ee7a6c7ae400da33152279ccbab9, type: 3}
     - target: {fileID: 2898224727119453378, guid: b5539ac9bf8d24baabecdc4848927d01, type: 3}
       propertyPath: m_Name
-      value: Decaying Zombie
+      value: Undead Splitter
       objectReference: {fileID: 0}
     - target: {fileID: 4000622285160984935, guid: b5539ac9bf8d24baabecdc4848927d01, type: 3}
       propertyPath: m_LocalPosition.x
@@ -128,6 +128,9 @@ MonoBehaviour:
   _configurationData:
     _maxActivationCount: 0
     _activationDelayTurnCount: 0
+    _includeCurrentTile: 0
+    _duplicateTargeting: 0
+    _targetingCount: 1
     _activationCoolTime: 0
   _triggerConditions:
   - {fileID: 11400000, guid: 84de90008af884614a485fece6e20eb4, type: 2}

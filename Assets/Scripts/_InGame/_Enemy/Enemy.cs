@@ -162,6 +162,26 @@ public class Enemy : MonoBehaviour, ISubscriptionHandler, IInteractable
 
 
     // Damage
+    private Card DamageTarget_Card()
+    {
+        Tile currentTile = _movement.currentTile;
+        int interactRange = _data.currentData.interactRange;
+
+        CardManager cardManager = GameManager.instance.cardManager;
+        List<Card> interactRangeCards = cardManager.DistanceRanged_PlacedCards(currentTile, interactRange);
+
+        for (int i = interactRangeCards.Count - 1; i >= 0; i--)
+        {
+            if (interactRangeCards[i].data.currentData.currentHealth > 0) continue;
+            interactRangeCards.RemoveAt(i);
+        }
+
+        int cardCount = interactRangeCards.Count;
+
+        if (cardCount <= 0) return null;
+        return interactRangeCards[UnityEngine.Random.Range(0, cardCount)];
+    }
+
     private IInteractable DamageTarget_Interactable(out Tile damageTargetTile)
     {
         damageTargetTile = null;
@@ -172,11 +192,17 @@ public class Enemy : MonoBehaviour, ISubscriptionHandler, IInteractable
         int interactRange = _data.currentData.interactRange;
         int distance = Utility.Chebyshev_Distance(_movement.currentTile.data.position, targetTile.data.position);
 
-        if (distance > interactRange) return null;
+        if (distance > interactRange)
+        {
+            Card damageTargetCard = DamageTarget_Card();
+
+            damageTargetTile = damageTargetCard?.placedTile;
+            return damageTargetCard;
+        }
 
         IInteractable target = targetTile.CurrentOccupant_Interactable();
 
-        if (target == null || ReferenceEquals(target, this)) return null;
+        if (target == null) return null;
         if (target.interactionDataUpdater.targetData.currentHealth <= 0) return null;
 
         damageTargetTile = targetTile;

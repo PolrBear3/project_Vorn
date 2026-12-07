@@ -284,6 +284,7 @@ public class EnemyManager : MonoBehaviour, ISubscriptionHandler
 
 
     // Target Tiles (Codex Version)
+    // todo does this version search for condition tiles first then taunt?
     private int TargetTile_PathDistance(Tile startingTile, Tile targetTile)
     {
         TileManager tileManager = GameManager.instance.tileManager;
@@ -361,8 +362,10 @@ public class EnemyManager : MonoBehaviour, ISubscriptionHandler
         }
 
         HashSet<Tile> assignedTiles = new();
-        AssignClosest_TargetTiles(availableEnemies, tauntTiles, false, assignedDatas, assignedTiles);
-        AssignClosest_TargetTiles(availableEnemies, manager.tileManager.tiles, true, assignedDatas, assignedTiles);
+
+        // swap order for preference:
+        AssignClosest_TargetTiles(availableEnemies, tauntTiles, false, assignedDatas, assignedTiles); // taunt
+        AssignClosest_TargetTiles(availableEnemies, manager.tileManager.tiles, true, assignedDatas, assignedTiles); // condition
 
         return assignedDatas;
     }

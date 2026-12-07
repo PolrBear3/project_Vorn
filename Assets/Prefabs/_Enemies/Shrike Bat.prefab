@@ -14,7 +14,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 955546610830207206, guid: b5539ac9bf8d24baabecdc4848927d01, type: 3}
       propertyPath: _skillDatas.Array.size
-      value: 1
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 955546610830207206, guid: b5539ac9bf8d24baabecdc4848927d01, type: 3}
       propertyPath: _targetTileConditions.Array.size
@@ -26,18 +26,30 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 955546610830207206, guid: b5539ac9bf8d24baabecdc4848927d01, type: 3}
       propertyPath: _skillDatas.Array.data[0]._trigger
-      value: 4
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 955546610830207206, guid: b5539ac9bf8d24baabecdc4848927d01, type: 3}
+      propertyPath: _skillDatas.Array.data[1]._trigger
+      value: 6
       objectReference: {fileID: 0}
     - target: {fileID: 955546610830207206, guid: b5539ac9bf8d24baabecdc4848927d01, type: 3}
       propertyPath: _targetTileConditions.Array.data[0]
       value: 
-      objectReference: {fileID: 11400000, guid: 9aa13f2de669e4833b1af9eb68a8fb60, type: 2}
+      objectReference: {fileID: 11400000, guid: 55f99ce7bc61d4f54aaa5d6483df77dc, type: 2}
     - target: {fileID: 955546610830207206, guid: b5539ac9bf8d24baabecdc4848927d01, type: 3}
       propertyPath: _skillDatas.Array.data[0]._enemySkills.Array.size
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 955546610830207206, guid: b5539ac9bf8d24baabecdc4848927d01, type: 3}
+      propertyPath: _skillDatas.Array.data[1]._enemySkills.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 955546610830207206, guid: b5539ac9bf8d24baabecdc4848927d01, type: 3}
       propertyPath: _skillDatas.Array.data[0]._enemySkills.Array.data[0]
+      value: 
+      objectReference: {fileID: 1398228663911659740}
+    - target: {fileID: 955546610830207206, guid: b5539ac9bf8d24baabecdc4848927d01, type: 3}
+      propertyPath: _skillDatas.Array.data[1]._enemySkills.Array.data[0]
       value: 
       objectReference: {fileID: 2451048448645582084}
     - target: {fileID: 1613547910854064946, guid: b5539ac9bf8d24baabecdc4848927d01, type: 3}
@@ -118,6 +130,9 @@ PrefabInstance:
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 2898224727119453378, guid: b5539ac9bf8d24baabecdc4848927d01, type: 3}
       insertIndex: -1
+      addedObject: {fileID: 1398228663911659740}
+    - targetCorrespondingSourceObject: {fileID: 2898224727119453378, guid: b5539ac9bf8d24baabecdc4848927d01, type: 3}
+      insertIndex: -1
       addedObject: {fileID: 2451048448645582084}
   m_SourcePrefab: {fileID: 100100000, guid: b5539ac9bf8d24baabecdc4848927d01, type: 3}
 --- !u!1 &7544319682452765955 stripped
@@ -125,6 +140,32 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 2898224727119453378, guid: b5539ac9bf8d24baabecdc4848927d01, type: 3}
   m_PrefabInstance: {fileID: 4650633809230881217}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1398228663911659740
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7544319682452765955}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b8124efce57da4381a7b7a8a76ce59d6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _configurationData:
+    _maxActivationCount: 0
+    _activationDelayTurnCount: 0
+    _includeCurrentTile: 0
+    _duplicateTargeting: 0
+    _targetingCount: 1
+    _activationCoolTime: 0
+  _triggerConditions:
+  - {fileID: 11400000, guid: 27ad415d2df634d73900a69061f27220, type: 2}
+  _candidateTargetTileConditions: []
+  _includeEnemies: 1
+  _duplicateTargeting: 0
+  _targetingCount: 1
+  _healthModifyValue: 1
 --- !u!114 &2451048448645582084
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -137,8 +178,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5e9765e63b52e4fc6adfbe01eb9fa75c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _triggerCoolTime: 0
-  _triggerRepeatCount: 0
+  _configurationData:
+    _maxActivationCount: 0
+    _activationDelayTurnCount: 0
+    _includeCurrentTile: 0
+    _duplicateTargeting: 0
+    _targetingCount: 1
+    _activationCoolTime: 0
   _triggerConditions: []
   _candidateTargetTileConditions: []
   _spawnCount: 1

@@ -5,7 +5,6 @@ using UnityEngine;
 public class EnemySkill_EnemySpawner : EnemySkill
 {
     [Space(20)]
-    [SerializeField][Range(0, 100)] private int _spawnCount;
     [SerializeField] private Enemy_ScrObj[] _spawnEnemies;
 
 
@@ -23,7 +22,7 @@ public class EnemySkill_EnemySpawner : EnemySkill
     public override IEnumerator Activate_Skill()
     {
         EnemyManager enemyManager = GameManager.instance.enemyManager;
-        List<Tile> spawnTiles = SpawnTarget_Tiles(_spawnCount);
+        List<Tile> spawnTiles = SpawnTarget_Tiles();
 
         for (int i = 0; i < spawnTiles.Count; i++)
         {

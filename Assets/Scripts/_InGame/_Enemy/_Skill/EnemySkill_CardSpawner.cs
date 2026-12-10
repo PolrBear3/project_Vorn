@@ -5,7 +5,6 @@ using UnityEngine;
 public class EnemySkill_CardSpawner : EnemySkill
 {
     [Space(20)]
-    [SerializeField][Range(0, 100)] private int _spawnCount;
     [SerializeField] private Card_ScrObj[] _spawnCards;
 
 
@@ -22,12 +21,11 @@ public class EnemySkill_CardSpawner : EnemySkill
     // EnemySkill
     public override IEnumerator Activate_Skill()
     {
-        CardManager cardManager = GameManager.instance.cardManager;
-        List<Tile> spawnTiles = SpawnTarget_Tiles(_spawnCount);
+        List<Tile> spawnTiles = SpawnTarget_Tiles();
 
         for (int i = 0; i < spawnTiles.Count; i++)
         {
-            Card spawnCard = cardManager.PlaceCard_OnTile(new(SpawnCard(), true), spawnTiles[i]);
+            Card spawnCard = GameManager.instance.cardManager.PlaceCard_OnTile(new(SpawnCard(), true), spawnTiles[i]);
             spawnCard.data.currentData.Track_VariantCount(enemy.data.currentData);
         }
         yield break;

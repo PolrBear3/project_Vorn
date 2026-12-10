@@ -215,8 +215,6 @@ public abstract class CardSkill : MonoBehaviour
     public List<IInteractable> CurrentTarget_Interactables()
     {
         List<IInteractable> targetInteractables = new();
-
-
         List<Tile> currentTargetTiles = OccupantTiles(CurrentTarget_Tiles());
 
 

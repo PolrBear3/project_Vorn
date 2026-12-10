@@ -17,7 +17,6 @@ public enum EnemySkillTarget
 {
     CurrentTile,
     DamagingTargetTile,
-    InteractRangeTile,
     InteractRangeTiles
 }
 
@@ -41,12 +40,16 @@ public class EnemySkill_ConfigurationData : Skill_ConfigurationData
     [Space(10)]
     [SerializeField][Range(0, 10)] private int _activationCoolTime;
     public int activationCoolTime => _activationCoolTime;
+
+    [SerializeField] private bool _enemyTargetingAvailable;
+    public bool enemyTargetingAvailable => _enemyTargetingAvailable;
 }
 
 public abstract class EnemySkill : MonoBehaviour
 {
     [Space(10)]
     [SerializeField] private EnemySkill_ConfigurationData _configurationData;
+    public EnemySkill_ConfigurationData configurationData => _configurationData;
 
     [Space(20)]
     [Tooltip("Condition for triggering the skill.")]
@@ -116,22 +119,11 @@ public abstract class EnemySkill : MonoBehaviour
                 break;
 
 
-            case EnemySkillTarget.InteractRangeTile:
-
-                List<Tile> interactRangeTiles = InteractRange_Tiles();
-
-                int rangeTileCount = interactRangeTiles.Count;
-                if (rangeTileCount <= 0) break;
-
-                targetTiles.Add(interactRangeTiles[Random.Range(0, rangeTileCount)]);
-                break;
-
-
             case EnemySkillTarget.InteractRangeTiles: return InteractRange_Tiles();
         }
         return targetTiles;
     }
-    public List<Tile> SpawnTarget_Tiles(int spawnCount)
+    public List<Tile> SpawnTarget_Tiles()
     {
         List<Tile> currentTargetTiles = CurrentTarget_Tiles();
         for (int i = currentTargetTiles.Count - 1; i >= 0; i--)
@@ -161,20 +153,9 @@ public abstract class EnemySkill : MonoBehaviour
             case EnemySkillTarget.DamagingTargetTile: return currentTargetTiles;
 
 
-            case EnemySkillTarget.InteractRangeTile:
-
-                if (interactRangeTiles.Count <= 0) return interactRangeTiles;
-
-                List<Tile> interactRangeTile = new()
-                {
-                    interactRangeTiles[UnityEngine.Random.Range(0, interactRangeTiles.Count)]
-                };
-                return interactRangeTile;
-
-
             case EnemySkillTarget.InteractRangeTiles:
 
-                int maxSpawnCount = Mathf.Min(spawnCount, interactRangeTiles.Count);
+                int maxSpawnCount = Mathf.Min(_configurationData.targetingCount, interactRangeTiles.Count);
 
                 for (int i = 0; i < maxSpawnCount; i++)
                 {
@@ -185,6 +166,80 @@ public abstract class EnemySkill : MonoBehaviour
         }
 
         return new();
+    }
+
+    public List<IInteractable> CurrentTarget_Interactables()
+    {
+        List<Tile> interactRangeTiles = InteractRange_Tiles();
+        List<IInteractable> interactables = new();
+
+        /*
+        for (int i = interactRangeTiles.Count - 1; i >= 0; i--)
+        {
+            IInteractable interactable = interactRangeTiles[i].CurrentOccupant_Interactable();
+            if (interactable != null && (interactable is not Enemy || _includeEnemies)) continue;
+
+            interactRangeTiles.RemoveAt(i);
+        }
+        if (_duplicateTargeting == false) interactRangeTiles.Remove(enemy.damagingTile);
+
+        int rangeTileCount = interactRangeTiles.Count;
+        if (rangeTileCount <= 0) return interactables;
+
+        foreach (Tile tile in interactRangeTiles)
+        {
+            interactables.Add(tile.CurrentOccupant_Interactable());
+        }
+        */
+        return interactables;
+    }
+    public List<IInteractable> CurrentTargetCount_Interactables()
+    {
+        List<IInteractable> targets = new();
+        List<IInteractable> rangedInteractables = CurrentTarget_Interactables();
+
+        /*
+        switch (currentTarget)
+        {
+            case EnemySkillTarget.CurrentTile:
+
+                if (_includeEnemies == false) return targets;
+
+                targets.Add(enemy);
+                return targets;
+
+
+            case EnemySkillTarget.DamagingTargetTile:
+
+                Tile damagingTile = enemy.damagingTile;
+                if (damagingTile == null) return targets;
+
+                IInteractable damagaingInteractable = damagingTile.CurrentOccupant_Interactable();
+
+                if (damagaingInteractable == null) return targets;
+                if (damagaingInteractable is Enemy && _includeEnemies == false) return targets;
+
+                targets.Add(damagaingInteractable);
+                return targets;
+
+
+            case EnemySkillTarget.InteractRangeTiles:
+
+                for (int i = 0; i < configurationData.activationCoolTime; i++)
+                {
+                    if (rangedInteractables.Count <= 0) break;
+
+                    int randIndex = Random.Range(0, rangedInteractables.Count);
+                    targets.Add(rangedInteractables[randIndex]);
+
+                    if (_duplicateTargeting) continue;
+                    rangedInteractables.RemoveAt(randIndex);
+                }
+                return targets;
+        }
+        */
+
+        return targets;
     }
 
 

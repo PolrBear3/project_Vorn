@@ -12,7 +12,7 @@ public class CardSkill_StateModifier : CardSkill
     // CardSkill
     public override IEnumerator Activate_Skill()
     {
-        List<IInteractable> targetInteractables = CurrentTargetCount_Interactables();
+        List<IInteractable> targetInteractables = CurrentTarget_Interactables();
 
         for (int i = 0; i < targetInteractables.Count; i++)
         {

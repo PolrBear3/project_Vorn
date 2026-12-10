@@ -75,6 +75,8 @@ public class HeroManager : MonoBehaviour, ISaveLoadable, ISubscriptionHandler
         endTurnBus.Register(Hero_Unavailable);
         endTurnBus.Register(_heroDeathEventBus.DelayBus_Running);
 
+        endTurnBus.Register(0, Reset_HeroData);
+
         endTurnBus.Register(0, Run_HeroActions);
         endTurnBus.Register(5, EndStage_OnHeroDeath);
         endTurnBus.Register(6, Refill_CurrentManaCount);
@@ -131,6 +133,8 @@ public class HeroManager : MonoBehaviour, ISaveLoadable, ISubscriptionHandler
 
         endTurnBus.UnRegister(Hero_Unavailable);
         endTurnBus.UnRegister(_heroDeathEventBus.DelayBus_Running);
+
+        endTurnBus.UnRegister(Reset_HeroData);
 
         endTurnBus.UnRegister(Run_HeroActions);
         endTurnBus.UnRegister(Refill_CurrentManaCount);
@@ -440,6 +444,16 @@ public class HeroManager : MonoBehaviour, ISaveLoadable, ISubscriptionHandler
 
 
     // End Turn Actions
+    private void Reset_HeroData()
+    {
+        if (_spawnedHero == null) return;
+
+        HeroData heroData = _spawnedHero.data;
+        if (heroData.currentData.currentHealth <= 0) return;
+
+        heroData.Reset_MovementMana_MultiplyValue();
+    }
+
     private IEnumerator Run_HeroActions()
     {
         if (_spawnedHero == null || _spawnedHero.data.currentData.currentHealth <= 0) yield break;
@@ -453,7 +467,6 @@ public class HeroManager : MonoBehaviour, ISaveLoadable, ISubscriptionHandler
         if (heroData.currentData.currentHealth <= 0) yield break;
 
         heroData.Update_CurrentManaCount(heroData.maxManaCount);
-        heroData.Reset_MovementMana_MultiplyValue();
     }
 
 

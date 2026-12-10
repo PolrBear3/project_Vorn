@@ -12,7 +12,7 @@ public class EnemySkill_HealthModifier : EnemySkill
     public override IEnumerator Activate_Skill()
     {
         InteractionData currentCardData = enemy.data.currentData;
-        List<IInteractable> targetInteractables = CurrentTargetCount_Interactables();
+        List<IInteractable> targetInteractables = CurrentTarget_Interactables();
 
         for (int i = 0; i < targetInteractables.Count; i++)
         {

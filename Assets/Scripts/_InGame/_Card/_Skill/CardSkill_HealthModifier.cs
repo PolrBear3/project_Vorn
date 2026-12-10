@@ -12,7 +12,7 @@ public class CardSkill_HealthModifier : CardSkill
     public override IEnumerator Activate_Skill()
     {
         InteractionData currentCardData = card.data.currentData;
-        List<IInteractable> targetInteractables = CurrentTargetCount_Interactables();
+        List<IInteractable> targetInteractables = CurrentTarget_Interactables();
 
         for (int i = 0; i < targetInteractables.Count; i++)
         {

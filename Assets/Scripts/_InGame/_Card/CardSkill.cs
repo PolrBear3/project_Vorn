@@ -85,7 +85,6 @@ public abstract class CardSkill : MonoBehaviour
 
         return interactRangeTiles;
     }
-
     public List<Tile> CurrentTarget_Tiles()
     {
         List<Tile> currentTargetTiles = new();
@@ -139,11 +138,10 @@ public abstract class CardSkill : MonoBehaviour
 
         return currentTargetTiles;
     }
+
+
     public List<Tile> SpawnTarget_Tiles()
     {
-        int targetingCount = _configurationData.targetingCount;
-
-
         List<Tile> currentTargetTiles = CurrentTarget_Tiles();
         for (int i = currentTargetTiles.Count - 1; i >= 0; i--)
         {
@@ -157,6 +155,9 @@ public abstract class CardSkill : MonoBehaviour
             if (interactRangeTiles[i].currentOccupant == null) continue;
             interactRangeTiles.RemoveAt(i);
         }
+
+        int targetingCount = _configurationData.targetingCount;
+        targetingCount = targetingCount <= 0 ? currentTargetTiles.Count : targetingCount;
 
 
         switch (currentTarget)
@@ -197,53 +198,28 @@ public abstract class CardSkill : MonoBehaviour
         return new();
     }
 
-
     private List<Tile> OccupantTiles(List<Tile> filteringTiles)
     {
-        List<Tile> nonOccupantTiles = new();
+        List<Tile> occupantTiles = new();
 
         for (int i = 0; i < filteringTiles.Count; i++)
         {
             Tile filteringTile = filteringTiles[i];
 
             if (filteringTile.CurrentOccupant_Interactable() == null) continue;
-            nonOccupantTiles.Add(filteringTile);
+            occupantTiles.Add(filteringTile);
         }
-        return nonOccupantTiles;
+        return occupantTiles;
     }
-
     public List<IInteractable> CurrentTarget_Interactables()
     {
         List<IInteractable> targetInteractables = new();
-        List<Tile> currentTargetTiles = OccupantTiles(CurrentTarget_Tiles());
-
-
-        switch (currentTarget)
-        {
-            case CardSkillTarget.TargetingTiles:
-
-                foreach (Tile tile in currentTargetTiles)
-                {
-                    targetInteractables.Add(tile.CurrentOccupant_Interactable());
-                }
-                return targetInteractables;
-        }
-
-
-        foreach (Tile tile in currentTargetTiles)
-        {
-            targetInteractables.Add(tile.CurrentOccupant_Interactable());
-        }
-        return targetInteractables;
-    }
-    public List<IInteractable> CurrentTargetCount_Interactables()
-    {
-        int targetingCount = _configurationData.targetingCount;
-        List<IInteractable> targetInteractables = new();
-
 
         List<Tile> interactRangeTiles = OccupantTiles(InteractRange_Tiles());
         List<Tile> currentTargetTiles = OccupantTiles(CurrentTarget_Tiles());
+
+        int targetingCount = _configurationData.targetingCount;
+        targetingCount = targetingCount <= 0 ? currentTargetTiles.Count : targetingCount;
 
 
         switch (currentTarget)

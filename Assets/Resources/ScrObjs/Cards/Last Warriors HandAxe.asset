@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3ab6d7b62706f44cf85f91250d6d2ee0, type: 3}
+  m_Name: Last Warriors HandAxe
+  m_EditorClassIdentifier: 
+  _cardName: Last Warrior's HandAxe
+  _cardDescription: Last Warrior's HandAxe
+  _contentSprite: {fileID: -4934841, guid: 9c318aef96e4541adb575bbae3e2530f, type: 3}
+  _placePrefab: {fileID: 2161462192769843991, guid: ed67841e2f8314fcabb59e808ba75f7b, type: 3}
+  _interactionData:
+    _maxHealth: 1
+    _setStates: 
+    _healthModifyValue: -3
+    _interactRange: 1
+    _targetSelectCount: 2
+  _drawPrioritized: 0
+  _manaCost: 3

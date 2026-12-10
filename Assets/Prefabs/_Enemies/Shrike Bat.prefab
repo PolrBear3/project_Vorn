@@ -159,12 +159,10 @@ MonoBehaviour:
     _duplicateTargeting: 0
     _targetingCount: 1
     _activationCoolTime: 0
+    _enemyTargetingAvailable: 0
   _triggerConditions:
   - {fileID: 11400000, guid: 27ad415d2df634d73900a69061f27220, type: 2}
   _candidateTargetTileConditions: []
-  _includeEnemies: 1
-  _duplicateTargeting: 0
-  _targetingCount: 1
   _healthModifyValue: 1
 --- !u!114 &2451048448645582084
 MonoBehaviour:
@@ -181,12 +179,12 @@ MonoBehaviour:
   _configurationData:
     _maxActivationCount: 0
     _activationDelayTurnCount: 0
-    _includeCurrentTile: 0
+    _includeCurrentTile: 1
     _duplicateTargeting: 0
     _targetingCount: 1
     _activationCoolTime: 0
+    _enemyTargetingAvailable: 0
   _triggerConditions: []
   _candidateTargetTileConditions: []
-  _spawnCount: 1
   _spawnCards:
   - {fileID: 11400000, guid: 32de44626aad44d65a1e78d3bbd6da60, type: 2}

@@ -16,9 +16,9 @@ public class CardSkill_HeroModifier : CardSkill
     // CardSkill
     public override IEnumerator Activate_Skill()
     {
-        List<IInteractable> currentTargetInteractables = CurrentTarget_Interactables();
+        List<IInteractable> targetingInteractables = CurrentTarget_Interactables();
 
-        foreach (IInteractable interactable in currentTargetInteractables)
+        for (int i = 0; i < targetingInteractables.Count; i++)
         {
             ModifyHero();
         }

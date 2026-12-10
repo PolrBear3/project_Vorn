@@ -6,6 +6,7 @@ using UnityEngine;
 public class CardSkill_HandUpdateData
 {
     [Space(10)]
+    [Tooltip("Adds or removes in _updateCards inspector order")]
     [SerializeField] private bool _isPrioritizedUpdate;
     public bool isPrioritizedUpdate => _isPrioritizedUpdate;
 

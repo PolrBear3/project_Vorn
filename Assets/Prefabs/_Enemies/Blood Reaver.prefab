@@ -14,7 +14,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 955546610830207206, guid: b5539ac9bf8d24baabecdc4848927d01, type: 3}
       propertyPath: _skillDatas.Array.data[0]._target
-      value: 3
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 955546610830207206, guid: b5539ac9bf8d24baabecdc4848927d01, type: 3}
       propertyPath: _skillDatas.Array.data[0]._trigger
@@ -109,8 +109,6 @@ MonoBehaviour:
     _targetingCount: 1
     _activationCoolTime: 0
   _triggerConditions: []
-  _candidateTargetTileConditions: []
-  _includeEnemies: 0
-  _duplicateTargeting: 1
-  _targetingCount: 1
+  _candidateTargetTileConditions:
+  - {fileID: 11400000, guid: 68a47b1c62951431a9179df3089e850c, type: 2}
   _healthModifyValue: -1

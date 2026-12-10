@@ -40,9 +40,6 @@ public class EnemySkill_ConfigurationData : Skill_ConfigurationData
     [Space(10)]
     [SerializeField][Range(0, 10)] private int _activationCoolTime;
     public int activationCoolTime => _activationCoolTime;
-
-    [SerializeField] private bool _enemyTargetingAvailable;
-    public bool enemyTargetingAvailable => _enemyTargetingAvailable;
 }
 
 public abstract class EnemySkill : MonoBehaviour
@@ -75,10 +72,9 @@ public abstract class EnemySkill : MonoBehaviour
     // EnemySkillTarget
     public List<Tile> InteractRange_Tiles()
     {
-        Tile currentTile = _enemy.movement.currentTile;
-        int interactRange = _enemy.data.currentData.interactRange;
+        Tile currentTile = enemy.movement.currentTile;
 
-        List<Tile> interactRangeTiles = GameManager.instance.tileManager.Distanced_Tiles(currentTile, interactRange);
+        List<Tile> interactRangeTiles = GameManager.instance.tileManager.Distanced_Tiles(currentTile, enemy.data.currentData.interactRange);
         List<ActivateCondition_Data> interactRangeDatas = new();
 
         foreach (Tile tile in interactRangeTiles)
@@ -87,42 +83,51 @@ public abstract class EnemySkill : MonoBehaviour
         }
         interactRangeTiles = CustomData_Utility.Conditions_ActivateAvailableTiles(interactRangeDatas, _candidateTargetTileConditions);
 
+        if (_configurationData.includeCurrentTile) return interactRangeTiles;
+        interactRangeTiles.Remove(currentTile);
+
         return interactRangeTiles;
     }
-
     public List<Tile> CurrentTarget_Tiles()
     {
-        List<Tile> targetTiles = new();
-        Tile currentTile = _enemy.movement.currentTile;
+        List<Tile> currentTargetTiles = new();
 
+        Tile currentTile = enemy.movement.currentTile;
+        List<Tile> interactRangeTiles = InteractRange_Tiles();
 
         switch (_currentTarget)
         {
             case EnemySkillTarget.CurrentTile:
 
-                if (CustomData_Utility.Conditions_ActivateAvailable(new(currentTile, _enemy), _candidateTargetTileConditions) == false) break;
+                if (_configurationData.includeCurrentTile == false) break;
+                if (CustomData_Utility.Conditions_ActivateAvailable(new(currentTile, enemy), _candidateTargetTileConditions) == false) break;
 
-                targetTiles.Add(currentTile);
+                currentTargetTiles.Add(currentTile);
                 break;
 
 
             case EnemySkillTarget.DamagingTargetTile:
 
-                Tile damagingTile = _enemy.damagingTile;
+                Tile actionTargetingTile = enemy.damagingTile;
+                if (actionTargetingTile == null) break;
 
-                if (damagingTile == null) break;
+                ActivateCondition_Data actionTargetingData = new(actionTargetingTile, actionTargetingTile.CurrentOccupant_Interactable());
+                if (CustomData_Utility.Conditions_ActivateAvailable(actionTargetingData, _candidateTargetTileConditions) == false) break;
 
-                ActivateCondition_Data damagingData = new(damagingTile, damagingTile.CurrentOccupant_Interactable());
-                if (CustomData_Utility.Conditions_ActivateAvailable(damagingData, _candidateTargetTileConditions) == false) break;
-
-                targetTiles.Add(damagingTile);
+                currentTargetTiles.Add(actionTargetingTile);
                 break;
 
 
-            case EnemySkillTarget.InteractRangeTiles: return InteractRange_Tiles();
+            case EnemySkillTarget.InteractRangeTiles:
+
+                currentTargetTiles = interactRangeTiles;
+                break;
         }
-        return targetTiles;
+
+        return currentTargetTiles;
     }
+
+
     public List<Tile> SpawnTarget_Tiles()
     {
         List<Tile> currentTargetTiles = CurrentTarget_Tiles();
@@ -138,6 +143,9 @@ public abstract class EnemySkill : MonoBehaviour
             if (interactRangeTiles[i].currentOccupant == null) continue;
             interactRangeTiles.RemoveAt(i);
         }
+
+        int targetingCount = _configurationData.targetingCount;
+        targetingCount = targetingCount <= 0 ? currentTargetTiles.Count : targetingCount;
 
 
         switch (currentTarget)
@@ -155,11 +163,11 @@ public abstract class EnemySkill : MonoBehaviour
 
             case EnemySkillTarget.InteractRangeTiles:
 
-                int maxSpawnCount = Mathf.Min(_configurationData.targetingCount, interactRangeTiles.Count);
+                int removeCount = interactRangeTiles.Count - Mathf.Min(targetingCount, interactRangeTiles.Count);
 
-                for (int i = 0; i < maxSpawnCount; i++)
+                for (int i = 0; i < removeCount; i++)
                 {
-                    int randIndex = UnityEngine.Random.Range(0, interactRangeTiles.Count);
+                    int randIndex = Random.Range(0, interactRangeTiles.Count);
                     interactRangeTiles.RemoveAt(randIndex);
                 }
                 return interactRangeTiles;
@@ -168,78 +176,58 @@ public abstract class EnemySkill : MonoBehaviour
         return new();
     }
 
+    private List<Tile> OccupantTiles(List<Tile> filteringTiles)
+    {
+        List<Tile> occupantTiles = new();
+
+        for (int i = 0; i < filteringTiles.Count; i++)
+        {
+            Tile filteringTile = filteringTiles[i];
+
+            if (filteringTile.CurrentOccupant_Interactable() == null) continue;
+            occupantTiles.Add(filteringTile);
+        }
+        return occupantTiles;
+    }
     public List<IInteractable> CurrentTarget_Interactables()
     {
-        List<Tile> interactRangeTiles = InteractRange_Tiles();
-        List<IInteractable> interactables = new();
+        List<IInteractable> targetInteractables = new();
 
-        /*
-        for (int i = interactRangeTiles.Count - 1; i >= 0; i--)
-        {
-            IInteractable interactable = interactRangeTiles[i].CurrentOccupant_Interactable();
-            if (interactable != null && (interactable is not Enemy || _includeEnemies)) continue;
+        List<Tile> interactRangeTiles = OccupantTiles(InteractRange_Tiles());
+        List<Tile> currentTargetTiles = OccupantTiles(CurrentTarget_Tiles());
 
-            interactRangeTiles.RemoveAt(i);
-        }
-        if (_duplicateTargeting == false) interactRangeTiles.Remove(enemy.damagingTile);
+        int targetingCount = _configurationData.targetingCount;
+        targetingCount = targetingCount <= 0 ? currentTargetTiles.Count : targetingCount;
 
-        int rangeTileCount = interactRangeTiles.Count;
-        if (rangeTileCount <= 0) return interactables;
 
-        foreach (Tile tile in interactRangeTiles)
-        {
-            interactables.Add(tile.CurrentOccupant_Interactable());
-        }
-        */
-        return interactables;
-    }
-    public List<IInteractable> CurrentTargetCount_Interactables()
-    {
-        List<IInteractable> targets = new();
-        List<IInteractable> rangedInteractables = CurrentTarget_Interactables();
-
-        /*
         switch (currentTarget)
         {
-            case EnemySkillTarget.CurrentTile:
-
-                if (_includeEnemies == false) return targets;
-
-                targets.Add(enemy);
-                return targets;
-
-
-            case EnemySkillTarget.DamagingTargetTile:
-
-                Tile damagingTile = enemy.damagingTile;
-                if (damagingTile == null) return targets;
-
-                IInteractable damagaingInteractable = damagingTile.CurrentOccupant_Interactable();
-
-                if (damagaingInteractable == null) return targets;
-                if (damagaingInteractable is Enemy && _includeEnemies == false) return targets;
-
-                targets.Add(damagaingInteractable);
-                return targets;
-
-
             case EnemySkillTarget.InteractRangeTiles:
 
-                for (int i = 0; i < configurationData.activationCoolTime; i++)
+                bool duplicateTargeting = _configurationData.duplicateTargeting;
+
+                if (duplicateTargeting == false) interactRangeTiles.Remove(enemy.damagingTile);
+
+                for (int i = 0; i < targetingCount; i++)
                 {
-                    if (rangedInteractables.Count <= 0) break;
+                    if (interactRangeTiles.Count <= 0) return targetInteractables;
 
-                    int randIndex = Random.Range(0, rangedInteractables.Count);
-                    targets.Add(rangedInteractables[randIndex]);
+                    int randIndex = Random.Range(0, interactRangeTiles.Count);
+                    targetInteractables.Add(interactRangeTiles[randIndex].CurrentOccupant_Interactable());
 
-                    if (_duplicateTargeting) continue;
-                    rangedInteractables.RemoveAt(randIndex);
+                    if (duplicateTargeting) continue;
+                    interactRangeTiles.RemoveAt(randIndex);
                 }
-                return targets;
-        }
-        */
 
-        return targets;
+                return targetInteractables;
+        }
+
+
+        foreach (Tile tile in currentTargetTiles)
+        {
+            targetInteractables.Add(tile.CurrentOccupant_Interactable());
+        }
+        return targetInteractables;
     }
 
 

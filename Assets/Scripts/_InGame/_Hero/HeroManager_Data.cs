@@ -11,6 +11,9 @@ public class HeroManager_Data
     [ES3Serializable] private Hero_ScrObj _selectedHero;
     public Hero_ScrObj selectedHero => _selectedHero;
 
+    [ES3Serializable] private int _currentDrawCount;
+    public int currentDrawCount => _currentDrawCount;
+
 
     // New
     public HeroManager_Data(List<Hero_ScrObj> selectableHeroes)
@@ -23,5 +26,11 @@ public class HeroManager_Data
     public void Update_SelectedHero(Hero_ScrObj updateHero)
     {
         _selectedHero = updateHero;
+        Update_CurrentDrawCount(updateHero.drawCount);
+    }
+
+    public void Update_CurrentDrawCount(int updateCount)
+    {
+        _currentDrawCount = Mathf.Max(1, updateCount);
     }
 }

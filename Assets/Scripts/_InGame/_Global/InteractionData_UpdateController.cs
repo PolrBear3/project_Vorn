@@ -57,6 +57,8 @@ public class InteractionData_UpdateController : MonoBehaviour
     // Health
     public IEnumerator Handle_HealthUpdate(int healthModifyValue)
     {
+        if (this == null || _targetData == null) yield break;
+
         int currentHealth = _targetData.currentHealth;
 
         if (currentHealth <= 0 || healthModifyValue != 0)

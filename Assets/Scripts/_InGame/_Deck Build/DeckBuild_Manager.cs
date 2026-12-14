@@ -23,6 +23,7 @@ public class DeckBuild_Manager : MonoBehaviour, ISubscriptionHandler, ISaveLoada
 
     [Space(20)]
     [SerializeField] private Card_ScrObj[] _defaultCardPool;
+    [SerializeField][Range(0, 10)] private int _deckUpdateSelectCount;
 
 
     public const int _maxDeckCapacity = 42;
@@ -228,7 +229,7 @@ public class DeckBuild_Manager : MonoBehaviour, ISubscriptionHandler, ISaveLoada
         Hero_ScrObj selectedHero = GameManager.instance.heroManager.data.selectedHero;
         if (selectedHero == null) return;
 
-        _data.Toggle_DeckUpdate(selectedHero.deckUpdateSelectCount * MaxCardCount_inGroup());
+        _data.Toggle_DeckUpdate(_deckUpdateSelectCount * MaxCardCount_inGroup());
         _panelToggleController.Toggle(true);
     }
     private void Resume_DeckBuild()

@@ -94,6 +94,18 @@ public class EnemyManager : MonoBehaviour, ISubscriptionHandler
         }
         return null;
     }
+    public List<Enemy> DistanceRanged_Enemies(Tile pivotTile, int distance)
+    {
+        Vector2 pivotTilePos = pivotTile.data.position;
+        List<Enemy> enemies = new(_spawnedEnemies);
+
+        for (int i = enemies.Count - 1; i >= 0; i--)
+        {
+            if (Utility.Chebyshev_Distance(pivotTilePos, enemies[i].movement.currentTile.data.position) <= distance) continue;
+            enemies.RemoveAt(i);
+        }
+        return enemies;
+    }
 
     public bool StageEnemies_NotCleared()
     {
@@ -159,23 +171,37 @@ public class EnemyManager : MonoBehaviour, ISubscriptionHandler
         StageData currentStageData = stageMapData.Current_StageData();
         if (currentStageData == null) yield break;
 
-        if (currentStageData.Update_EnemySpawnData()) yield break;
+        if (currentStageData.Update_EnemySpawnData() && EdgeSpawn_Tiles().Count > 0) yield break;
         stageMapData.Complete_CurrentStageData();
     }
 
+    private List<Tile> EdgeSpawn_Tiles()
+    {
+        List<Tile> edgedSpawnTiles = GameManager.instance.tileManager.Edged_Tiles();
+
+        for (int i = edgedSpawnTiles.Count - 1; i >= 0; i--)
+        {
+            if (edgedSpawnTiles[i].currentOccupant == null) continue;
+            edgedSpawnTiles.RemoveAt(i);
+        }
+        return edgedSpawnTiles;
+    }
     private IEnumerator Sequential_DelaySpawn(Enemy_SpawnData spawnData)
     {
         List<Enemy_ScrObj> spawnEnemies = spawnData.Spawn_Enemies();
-        List<Tile> edgedSpawnTiles = GameManager.instance.tileManager.Edged_Tiles();
+        List<Tile> edgedSpawnTiles = EdgeSpawn_Tiles();
 
         for (int i = 0; i < spawnEnemies.Count; i++)
         {
+            if (edgedSpawnTiles.Count <= 0) yield break;
+
             Tile spawnTile = edgedSpawnTiles[UnityEngine.Random.Range(0, edgedSpawnTiles.Count)];
             edgedSpawnTiles.Remove(spawnTile);
 
             yield return DelaySpawn(spawnEnemies[i], spawnTile);
         }
     }
+
     private IEnumerator Spawn_CurrentSpawnData()
     {
         if (_spawnedEnemies.Count > 0) yield break;

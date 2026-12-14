@@ -48,6 +48,14 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 2481743099410123202, guid: 5ec44471e1183483f860dc466c809c83, type: 3}
+      propertyPath: _currentTileConditions.Array.size
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 2481743099410123202, guid: 5ec44471e1183483f860dc466c809c83, type: 3}
+      propertyPath: _currentTileConditions.Array.data[1]
+      value: 
+      objectReference: {fileID: 11400000, guid: 64deebacca3274955ab221fc61547ab2, type: 2}
     - target: {fileID: 4352273454300688795, guid: 5ec44471e1183483f860dc466c809c83, type: 3}
       propertyPath: m_Sprite
       value: 

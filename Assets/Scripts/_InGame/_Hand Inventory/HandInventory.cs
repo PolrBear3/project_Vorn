@@ -42,10 +42,7 @@ public class HandInventory : MonoBehaviour, ISubscriptionHandler
     [SerializeField] private UIPanel_ToggleController _cardPlatformToggler;
 
     [Space(20)]
-    [SerializeField][Range(0, 1000)] private float _handCardsSpacingValue;
-    [SerializeField][Range(0, 1000)] private float _platformWidthUpdateValue;
-
-    [Space(10)]
+    [SerializeField][Range(0, 50)] private int _drawCardCount;
     [SerializeField][Range(0, 50)] private int _maxHandCardCount;
 
     [Space(20)]
@@ -67,6 +64,9 @@ public class HandInventory : MonoBehaviour, ISubscriptionHandler
     private HandInventory_DragDropData _dragDropData;
     public HandInventory_DragDropData dragDropData => _dragDropData;
 
+
+    private const float _handCardsSpacingValue = 100;
+    private const float _platformWidthUpdateValue = 100;
 
     private float _defaultPlatformWidth;
     public Action<float> OnPlatformWidthUpdate;
@@ -115,6 +115,7 @@ public class HandInventory : MonoBehaviour, ISubscriptionHandler
 
         setStage.Register(0, LoadHero_CardPlatform);
         setStage.Register(1, Load_BuiltDeckCards_toDeck);
+        setStage.Register(1, DrawCard);
 
         EventBus_Controller endTurnEventBus = stageManager.endTurnEventBus;
 
@@ -139,6 +140,7 @@ public class HandInventory : MonoBehaviour, ISubscriptionHandler
 
         setStage.UnRegister(LoadHero_CardPlatform);
         setStage.UnRegister(Load_BuiltDeckCards_toDeck);
+        setStage.UnRegister(DrawCard);
 
         EventBus_Controller endTurnEventBus = stageManager.endTurnEventBus;
 
@@ -336,7 +338,7 @@ public class HandInventory : MonoBehaviour, ISubscriptionHandler
     }
     public IEnumerator DrawCard()
     {
-        yield return DrawCard(1);
+        yield return DrawCard(GameManager.instance.heroManager.data.currentDrawCount);
     }
 
     public void DrawingStateCheck_DrawCard()

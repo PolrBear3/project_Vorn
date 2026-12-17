@@ -92,6 +92,8 @@ MonoBehaviour:
   _interactionDataUpdater: {fileID: 4456962534190399516}
   _healthBar: {fileID: 6755053728245730241}
   _modifyIndicator: {fileID: 6518545281612383791}
+  _currentTileConditions: []
+  _targetTileConditions: []
   _skillDatas: []
 --- !u!1 &2952414096365001036
 GameObject:
@@ -440,7 +442,7 @@ SpriteRenderer:
   m_SortingLayerID: 1260815271
   m_SortingLayer: 3
   m_SortingOrder: 0
-  m_Sprite: {fileID: -95686153, guid: b548ee7a6c7ae400da33152279ccbab9, type: 3}
+  m_Sprite: {fileID: 1848254784, guid: b548ee7a6c7ae400da33152279ccbab9, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0

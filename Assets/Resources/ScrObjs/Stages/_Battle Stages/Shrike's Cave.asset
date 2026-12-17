@@ -31,6 +31,8 @@ MonoBehaviour:
     _spawnRateDatas:
     - _spawnEnemy: {fileID: 11400000, guid: 1414017ed664b441e8a6637b11976d99, type: 2}
       _spawnRate: 1
+    - _spawnEnemy: {fileID: 11400000, guid: b01488459a6aa4f8aa4e0750300d99e4, type: 2}
+      _spawnRate: 1
   - _spawnCount: 2
     _spawnRateDatas:
     - _spawnEnemy: {fileID: 11400000, guid: 1414017ed664b441e8a6637b11976d99, type: 2}

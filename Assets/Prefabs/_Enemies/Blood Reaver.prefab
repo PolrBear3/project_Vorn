@@ -111,4 +111,4 @@ MonoBehaviour:
   _triggerConditions: []
   _candidateTargetTileConditions:
   - {fileID: 11400000, guid: 68a47b1c62951431a9179df3089e850c, type: 2}
-  _healthModifyValue: -1
+  _healthModifyValue: 0

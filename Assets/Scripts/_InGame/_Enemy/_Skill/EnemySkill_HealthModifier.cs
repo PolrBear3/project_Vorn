@@ -11,7 +11,7 @@ public class EnemySkill_HealthModifier : EnemySkill
     // EnemySkill
     public override IEnumerator Activate_Skill()
     {
-        InteractionData currentCardData = enemy.data.currentData;
+        InteractionData enemyData = enemy.data.currentData;
         List<IInteractable> targetInteractables = CurrentTarget_Interactables();
 
         for (int i = 0; i < targetInteractables.Count; i++)
@@ -19,8 +19,10 @@ public class EnemySkill_HealthModifier : EnemySkill
             InteractionData_UpdateController targetController = targetInteractables[i].interactionDataUpdater;
             InteractionData targetData = targetController.targetData;
 
-            targetData.Update_CurrentHealth(targetData.currentHealth + _healthModifyValue, out int modifiedValue);
-            currentCardData.Track_HealthModifyHistory(modifiedValue);
+            int modifyValue = _healthModifyValue != 0 ? _healthModifyValue : enemyData.healthModifyValue;
+
+            targetData.Update_CurrentHealth(targetData.currentHealth + modifyValue, out int modifiedValue);
+            enemyData.Track_HealthModifyHistory(modifiedValue);
 
             yield return targetController.Handle_StateUpdate();
             yield return targetController.Handle_HealthUpdate(modifiedValue);

@@ -54,7 +54,7 @@ public class EnemyManager : MonoBehaviour, ISubscriptionHandler
         endTurnBus.OnSequentialDelayFinish += Hover_Enemy;
 
         endTurnBus.Register(0, _enemyHoverToolTip.UnToggle);
-        endTurnBus.Register(0, UnToggle_EnemyStats);
+        endTurnBus.Register(0, UnToggle_VisualIndicators);
     }
 
     public void UnSubscribe_All()
@@ -78,7 +78,7 @@ public class EnemyManager : MonoBehaviour, ISubscriptionHandler
         endTurnBus.OnSequentialDelayFinish -= Hover_Enemy;
 
         endTurnBus.UnRegister(_enemyHoverToolTip.UnToggle);
-        endTurnBus.UnRegister(UnToggle_EnemyStats);
+        endTurnBus.UnRegister(UnToggle_VisualIndicators);
     }
 
 
@@ -249,27 +249,18 @@ public class EnemyManager : MonoBehaviour, ISubscriptionHandler
         Indicate_EnemyCurrentTile(targetEnemy);
     }
 
-    private void ToggleEnemy_StatIndications(Enemy toggleEnemy)
+    private void Toggle_VisualIndicators_onHover(Enemy hoverEnemy)
     {
         foreach (Enemy enemy in _spawnedEnemies)
         {
-            bool isHoveringEnemy = enemy == toggleEnemy;
-
-            enemy.healthBar.Toggle_ValueBox(isHoveringEnemy);
-
-            HealthModify_Indicator modifyIndicator = enemy.modifyIndicator;
-            modifyIndicator.gameObject.SetActive(isHoveringEnemy);
-
-            if (isHoveringEnemy == false) continue;
-            modifyIndicator.Update_ModifyValue(enemy.data.currentData.healthModifyValue);
+            enemy.Toggle_VisualIndicators(enemy == hoverEnemy);
         }
     }
-    private void UnToggle_EnemyStats()
+    private void UnToggle_VisualIndicators()
     {
         foreach (Enemy enemy in _spawnedEnemies)
         {
-            enemy.healthBar.Toggle_ValueBox(false);
-            enemy.modifyIndicator.gameObject.SetActive(false);
+            enemy.Toggle_VisualIndicators(false);
         }
     }
 
@@ -286,7 +277,7 @@ public class EnemyManager : MonoBehaviour, ISubscriptionHandler
         Tile hoveringTile = tileManager.hoveringTile;
 
         Enemy hoveringEnemy = Spawned_Enemy(hoveringTile);
-        ToggleEnemy_StatIndications(hoveringEnemy);
+        Toggle_VisualIndicators_onHover(hoveringEnemy);
 
         if (hoveringTile == null || hoveringTile.currentOccupant == null)
         {

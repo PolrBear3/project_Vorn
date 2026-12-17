@@ -85,20 +85,22 @@ public class Card : MonoBehaviour, ISubscriptionHandler, ITileTargeting, IIntera
     // ISubscriptionHandler
     public void Subscribe_All()
     {
+        _data.currentData.OnHealthModifyValueUpdate += _modifyIndicator.Update_ModifyValue;
         _placeUpdateActionBus.Register(0, _interactionDataUpdater.Handle_StateUpdate);
-        _interactionDataUpdater.OnDeathDataUpdate += Remove_Data;
 
         GameManager.instance.stageManager.endTurnEventBus.Register(0, _data.currentData.Track_TurnCount);
+        _interactionDataUpdater.OnDeathDataUpdate += Remove_Data;
     }
 
     public void UnSubscribe_All()
     {
         UnRegister_SkillDatas();
 
+        _data.currentData.OnHealthModifyValueUpdate -= _modifyIndicator.Update_ModifyValue;
         _placeUpdateActionBus.UnRegister(_interactionDataUpdater.Handle_StateUpdate);
-        _interactionDataUpdater.OnDeathDataUpdate -= Remove_Data;
 
         GameManager.instance.stageManager.endTurnEventBus.UnRegister(_data.currentData.Track_TurnCount);
+        _interactionDataUpdater.OnDeathDataUpdate -= Remove_Data;
     }
 
 

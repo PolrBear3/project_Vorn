@@ -1,0 +1,139 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1001 &4650633809230881217
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 919609480777059910, guid: b5539ac9bf8d24baabecdc4848927d01, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.3125
+      objectReference: {fileID: 0}
+    - target: {fileID: 955546610830207206, guid: b5539ac9bf8d24baabecdc4848927d01, type: 3}
+      propertyPath: _skillDatas.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 955546610830207206, guid: b5539ac9bf8d24baabecdc4848927d01, type: 3}
+      propertyPath: _skillDatas.Array.data[0]._target
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 955546610830207206, guid: b5539ac9bf8d24baabecdc4848927d01, type: 3}
+      propertyPath: _skillDatas.Array.data[1]._target
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 955546610830207206, guid: b5539ac9bf8d24baabecdc4848927d01, type: 3}
+      propertyPath: _skillDatas.Array.data[0]._trigger
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 955546610830207206, guid: b5539ac9bf8d24baabecdc4848927d01, type: 3}
+      propertyPath: _skillDatas.Array.data[1]._trigger
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 955546610830207206, guid: b5539ac9bf8d24baabecdc4848927d01, type: 3}
+      propertyPath: _skillDatas.Array.data[0]._enemySkills.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 955546610830207206, guid: b5539ac9bf8d24baabecdc4848927d01, type: 3}
+      propertyPath: _skillDatas.Array.data[1]._enemySkills.Array.size
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 955546610830207206, guid: b5539ac9bf8d24baabecdc4848927d01, type: 3}
+      propertyPath: _skillDatas.Array.data[0]._enemySkills.Array.data[0]
+      value: 
+      objectReference: {fileID: 310319783143828076}
+    - target: {fileID: 1613547910854064946, guid: b5539ac9bf8d24baabecdc4848927d01, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: -95686153, guid: b548ee7a6c7ae400da33152279ccbab9, type: 3}
+    - target: {fileID: 2898224727119453378, guid: b5539ac9bf8d24baabecdc4848927d01, type: 3}
+      propertyPath: m_Name
+      value: Bloodwell Shaman
+      objectReference: {fileID: 0}
+    - target: {fileID: 4000622285160984935, guid: b5539ac9bf8d24baabecdc4848927d01, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4000622285160984935, guid: b5539ac9bf8d24baabecdc4848927d01, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4000622285160984935, guid: b5539ac9bf8d24baabecdc4848927d01, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4000622285160984935, guid: b5539ac9bf8d24baabecdc4848927d01, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4000622285160984935, guid: b5539ac9bf8d24baabecdc4848927d01, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4000622285160984935, guid: b5539ac9bf8d24baabecdc4848927d01, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4000622285160984935, guid: b5539ac9bf8d24baabecdc4848927d01, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4000622285160984935, guid: b5539ac9bf8d24baabecdc4848927d01, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4000622285160984935, guid: b5539ac9bf8d24baabecdc4848927d01, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4000622285160984935, guid: b5539ac9bf8d24baabecdc4848927d01, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4072748603251054297, guid: b5539ac9bf8d24baabecdc4848927d01, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.75
+      objectReference: {fileID: 0}
+    - target: {fileID: 7601364463894247838, guid: b5539ac9bf8d24baabecdc4848927d01, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 1752521307, guid: 3fc22f43fa3b3425bada0f9fa9a04e15, type: 3}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 2898224727119453378, guid: b5539ac9bf8d24baabecdc4848927d01, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 310319783143828076}
+  m_SourcePrefab: {fileID: 100100000, guid: b5539ac9bf8d24baabecdc4848927d01, type: 3}
+--- !u!1 &7544319682452765955 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 2898224727119453378, guid: b5539ac9bf8d24baabecdc4848927d01, type: 3}
+  m_PrefabInstance: {fileID: 4650633809230881217}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &310319783143828076
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7544319682452765955}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5e9765e63b52e4fc6adfbe01eb9fa75c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _configurationData:
+    _maxActivationCount: 0
+    _activationDelayTurnCount: 0
+    _includeCurrentTile: 0
+    _duplicateTargeting: 0
+    _targetingCount: 1
+    _activationCoolTime: 1
+  _triggerConditions: []
+  _candidateTargetTileConditions: []
+  _spawnCards:
+  - {fileID: 11400000, guid: 21d11d3a1ad2f41abab6d69ed6c6a599, type: 2}
+  - {fileID: 11400000, guid: 343e2fe499a82474d98e31bdcfdfe493, type: 2}

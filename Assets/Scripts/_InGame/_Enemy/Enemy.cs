@@ -21,7 +21,6 @@ public class Enemy : MonoBehaviour, ISubscriptionHandler, IInteractable
     public InteractionBar healthBar => _healthBar;
 
     [SerializeField] private HealthModify_Indicator _modifyIndicator;
-    public HealthModify_Indicator modifyIndicator => _modifyIndicator;
 
 
     [Space(20)]
@@ -78,24 +77,30 @@ public class Enemy : MonoBehaviour, ISubscriptionHandler, IInteractable
     // ISubscriptionHandler
     public void Subscribe_All()
     {
-        _data.currentData.OnHealthUpdate += _healthBar.Update_Fill;
+        InteractionData currentData = _data.currentData;
+
+        currentData.OnHealthUpdate += _healthBar.Update_Fill;
+        currentData.OnHealthModifyValueUpdate += _modifyIndicator.Update_ModifyValue;
+
         _spawnSkillBus.Register(0, _interactionDataUpdater.Handle_StateUpdate);
 
-        _interactionDataUpdater.OnDeathDataUpdate += Remove_Data;
-
         GameManager.instance.stageManager.endTurnEventBus.Register(0, _data.currentData.Track_TurnCount);
+        _interactionDataUpdater.OnDeathDataUpdate += Remove_Data;
     }
 
     public void UnSubscribe_All()
     {
         UnRegister_SkillDatas();
 
-        _data.currentData.OnHealthUpdate += _healthBar.Update_Fill;
+        InteractionData currentData = _data.currentData;
+
+        currentData.OnHealthUpdate -= _healthBar.Update_Fill;
+        currentData.OnHealthModifyValueUpdate -= _modifyIndicator.Update_ModifyValue;
+
         _spawnSkillBus.UnRegister(_interactionDataUpdater.Handle_StateUpdate);
 
-        _interactionDataUpdater.OnDeathDataUpdate -= Remove_Data;
-
         GameManager.instance.stageManager.endTurnEventBus.UnRegister(_data.currentData.Track_TurnCount);
+        _interactionDataUpdater.OnDeathDataUpdate -= Remove_Data;
     }
 
 
@@ -114,13 +119,23 @@ public class Enemy : MonoBehaviour, ISubscriptionHandler, IInteractable
         _healthBar.Toggle_ValueBox(false);
 
         _modifyIndicator.Update_ModifyValue(currentData.healthModifyValue);
-        _modifyIndicator.Toggle_ValueBox(true);
-        _modifyIndicator.gameObject.SetActive(false);
+        Toggle_VisualIndicators(false);
     }
     private void Remove_Data()
     {
         GameManager.instance.enemyManager.spawnedEnemies.Remove(this);
         _movement.currentTile.Update_CurrentOccupant(null);
+    }
+
+
+    // Visuals
+    public void Toggle_VisualIndicators(bool toggle)
+    {
+        _healthBar.Toggle_ValueBox(toggle);
+        _modifyIndicator.gameObject.SetActive(toggle);
+
+        if (toggle == false) return;
+        _modifyIndicator.Toggle_ValueBox(true);
     }
 
 
@@ -172,7 +187,9 @@ public class Enemy : MonoBehaviour, ISubscriptionHandler, IInteractable
 
         for (int i = interactRangeCards.Count - 1; i >= 0; i--)
         {
-            if (interactRangeCards[i].data.currentData.currentHealth > 0) continue;
+            CardData cardData = interactRangeCards[i].data;
+
+            if (cardData.generatedEnemy == null && cardData.currentData.currentHealth > 0) continue;
             interactRangeCards.RemoveAt(i);
         }
 
@@ -331,9 +348,7 @@ public class Enemy : MonoBehaviour, ISubscriptionHandler, IInteractable
         }
 
 
-        _healthBar.Toggle_ValueBox(true);
-        _modifyIndicator.gameObject.SetActive(true);
-
+        Toggle_VisualIndicators(true);
         yield return new WaitForSeconds(_actionDelayTime);
 
 

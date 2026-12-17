@@ -261,13 +261,11 @@ public class CardManager : MonoBehaviour, ISubscriptionHandler
         animationState = UIAnimation.Toggle;
         return interactRangeTiles;
     }
-
-    private void ToggleCard_StatIndications(Card toggleCard)
+    private void ToggleUpdate_ValueBoxes(Card toggleCard)
     {
         foreach (Card card in _placedCards)
         {
-            bool isHoveringCard = card == toggleCard;
-            card.modifyIndicator.Toggle_ValueBox(isHoveringCard);
+            card.modifyIndicator.Toggle_ValueBox(card == toggleCard);
         }
     }
 
@@ -286,7 +284,7 @@ public class CardManager : MonoBehaviour, ISubscriptionHandler
         Tile hoveringTile = tileManager.hoveringTile;
 
         Card placedCard = PlacedCard(hoveringTile);
-        ToggleCard_StatIndications(placedCard);
+        ToggleUpdate_ValueBoxes(placedCard);
 
         _placedCardHoverToolTip.Toggle(false);
 

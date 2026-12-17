@@ -78,7 +78,11 @@ public class InteractionData
     /// </summary>
     public Action<int> OnHealthModifiedUpdate;
     /// <summary>
-    /// udpated state
+    /// updated value
+    /// </summary>
+    public Action<int> OnHealthModifyValueUpdate;
+    /// <summary>
+    /// updated state
     /// </summary>
     public Action<InteractableState> OnStateUpdate;
 
@@ -190,6 +194,12 @@ public class InteractionData
         return true;
     }
 
+
+    public void Update_HealthModifyValue(int updateValue)
+    {
+        _healthModifyValue = updateValue;
+        OnHealthModifyValueUpdate?.Invoke(_healthModifyValue);
+    }
 
     public int HealthModifyHistory_DataValue(int dataIndex)
     {

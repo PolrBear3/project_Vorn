@@ -15,12 +15,15 @@ public class CardData
     [ES3Serializable] private int _currentManaPrice;
     public int currentManaPrice => _currentManaPrice;
 
-
-    private bool _drawPrioritized;
+    [ES3Serializable] private bool _drawPrioritized;
     public bool drawPrioritized => _drawPrioritized;
 
-    private bool _isGenerated;
+
+    [ES3Serializable] private bool _isGenerated;
     public bool isGenerated => _isGenerated;
+
+    [ES3Serializable] private Enemy_ScrObj _generatedEnemy;
+    public Enemy_ScrObj generatedEnemy => _generatedEnemy;
 
 
     // New
@@ -32,9 +35,23 @@ public class CardData
         _currentData = new(setCard.interactionData);
 
         _currentManaPrice = setCard.manaCost;
-
         _drawPrioritized = setCard.drawPrioritized;
+
         _isGenerated = isGeneratedCard;
+        _generatedEnemy = null;
+    }
+    public CardData(Card_ScrObj setCard, bool isGeneratedCard, Enemy generatingEnemy)
+    {
+        if (setCard == null) return;
+
+        _cardScrObj = setCard;
+        _currentData = new(setCard.interactionData);
+
+        _currentManaPrice = setCard.manaCost;
+        _drawPrioritized = setCard.drawPrioritized;
+
+        _isGenerated = isGeneratedCard;
+        _generatedEnemy = generatingEnemy != null ? generatingEnemy.data.enemyScrObj : null;
     }
 
     public CardData(CardData loadData)
@@ -53,10 +70,5 @@ public class CardData
     public void Toggle_DrawPrioritize(bool toggle)
     {
         _drawPrioritized = toggle;
-    }
-
-    public void Toggle_GeneratedState(bool toggle)
-    {
-        _isGenerated = toggle;
     }
 }

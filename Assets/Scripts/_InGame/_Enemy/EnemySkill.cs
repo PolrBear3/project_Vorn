@@ -37,7 +37,6 @@ public class EnemySkill_TriggerData
 [System.Serializable]
 public class EnemySkill_ConfigurationData : Skill_ConfigurationData
 {
-    [Space(10)]
     [SerializeField][Range(0, 10)] private int _activationCoolTime;
     public int activationCoolTime => _activationCoolTime;
 }
@@ -92,12 +91,11 @@ public abstract class EnemySkill : MonoBehaviour
     {
         List<Tile> currentTargetTiles = new();
 
-        Tile currentTile = enemy.movement.currentTile;
-        List<Tile> interactRangeTiles = InteractRange_Tiles();
-
         switch (_currentTarget)
         {
             case EnemySkillTarget.CurrentTile:
+
+                Tile currentTile = enemy.movement.currentTile;
 
                 if (_configurationData.includeCurrentTile == false) break;
                 if (CustomData_Utility.Conditions_ActivateAvailable(new(currentTile, enemy), _candidateTargetTileConditions) == false) break;
@@ -120,7 +118,7 @@ public abstract class EnemySkill : MonoBehaviour
 
             case EnemySkillTarget.InteractRangeTiles:
 
-                currentTargetTiles = interactRangeTiles;
+                currentTargetTiles = InteractRange_Tiles();
                 break;
         }
 

@@ -26,7 +26,10 @@ public class EnemySkill_CardSpawner : EnemySkill
         for (int i = 0; i < spawnTiles.Count; i++)
         {
             Card spawnCard = GameManager.instance.cardManager.PlaceCard_OnTile(new(SpawnCard(), true, enemy), spawnTiles[i]);
-            spawnCard.data.currentData.Track_VariantCount(enemy.data.currentData);
+            InteractionData interactionData = spawnCard.data.currentData;
+
+            interactionData.Track_VariantCount(enemy.data.currentData);
+            interactionData.Track_TurnCount();
         }
         yield break;
     }

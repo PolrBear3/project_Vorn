@@ -38,7 +38,10 @@ public class CardSkill_Spawner : CardSkill
             if (spawnCard == null) continue;
 
             CardData spawnCardData = new(spawnCard, !_addToBuiltDeck);
-            spawnCardData.currentData.Track_VariantCount(card.data.currentData);
+            InteractionData interactionData = spawnCardData.currentData;
+
+            interactionData.Track_VariantCount(card.data.currentData);
+            interactionData.Track_TurnCount();
 
             Card placedCard = cardManager.PlaceCard_OnTile(spawnCardData, spawnTiles[i]);
             if (placedCard == null) continue;

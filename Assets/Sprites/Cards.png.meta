@@ -769,7 +769,7 @@ TextureImporter:
         width: 16
         height: 16
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -777,6 +777,48 @@ TextureImporter:
       bones: []
       spriteID: e062f69e2ddc44bc496806096e279066
       internalID: -784497818
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cards_32
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 32
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6be77cc299e8c4dfba0f0d61c8f5d234
+      internalID: 813988764
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cards_33
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 48
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 72efa4acce3214efe87101de94ffad05
+      internalID: -1446109016
       vertices: []
       indices: 
       edges: []
@@ -818,6 +860,8 @@ TextureImporter:
       Cards_3: 319371553
       Cards_30: 2009009922
       Cards_31: -784497818
+      Cards_32: 813988764
+      Cards_33: -1446109016
       Cards_4: 57619007
       Cards_5: 259849577
       Cards_6: -1398126270

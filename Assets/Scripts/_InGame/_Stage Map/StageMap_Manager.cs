@@ -81,7 +81,7 @@ public class StageMap_Manager : MonoBehaviour, ISaveLoadable, ISubscriptionHandl
 
     [Space(20)]
     [SerializeField] private StageMap_Icon[] _icons;
-    [SerializeField] private Sprite _eventStageIconSprite;
+    [SerializeField] private Sprite _randomStageIconSprite;
 
     [Space(20)]
     [SerializeField] private Image _playerIcon;
@@ -372,7 +372,7 @@ public class StageMap_Manager : MonoBehaviour, ISaveLoadable, ISubscriptionHandl
             if (stageAvailable == false) continue;
 
             Stage_ScrObj stage = dataToUpdate.stage;
-            Sprite iconSprite = stage is BattleStage_ScrObj battleStage ? battleStage.stageIcon : _eventStageIconSprite;
+            Sprite iconSprite = stage is BattleStage_ScrObj battleStage ? battleStage.stageIcon : _randomStageIconSprite;
 
             icon.image.sprite = iconSprite;
 

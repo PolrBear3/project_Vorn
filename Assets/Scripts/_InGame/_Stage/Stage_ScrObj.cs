@@ -9,7 +9,10 @@ public abstract class Stage_ScrObj : ScriptableObject
     public abstract StageType stageType { get; }
 
 
-    [Space(10)]
+    [Space(20)]
+    [SerializeField] private Sprite _stageIcon;
+    public Sprite stageIcon => _stageIcon;
+
     [SerializeField] private string _stageName;
     public string stageName => _stageName;
 }

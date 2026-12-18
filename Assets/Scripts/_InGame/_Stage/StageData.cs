@@ -8,6 +8,9 @@ public class StageData
     [ES3Serializable] private Stage_ScrObj _stage;
     public Stage_ScrObj stage => _stage;
 
+    [ES3Serializable] private bool _hidden;
+    public bool hidden => _hidden;
+
     [ES3Serializable] private bool _stageCompleted;
     public bool stageCompleted => _stageCompleted;
 
@@ -19,14 +22,10 @@ public class StageData
 
 
     // New
-    public StageData(StageData loadStage)
-    {
-        _stage = loadStage._stage;
-    }
-
-    public StageData(Stage_ScrObj setStage)
+    public StageData(Stage_ScrObj setStage, bool isHidden)
     {
         _stage = setStage;
+        _hidden = isHidden;
     }
 
 
@@ -34,6 +33,7 @@ public class StageData
     public void Complete_Stage()
     {
         _stageCompleted = true;
+        _hidden = false;
     }
 
 

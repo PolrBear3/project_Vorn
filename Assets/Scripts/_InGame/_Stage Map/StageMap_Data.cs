@@ -95,7 +95,7 @@ public class StageMap_Data
         StageData currentStageData = Current_StageData();
         if (currentStageData == null) return;
 
-        _stagesByLevelDatas[_currentLevel][_currentLevelStageIndex] = new(updateData);
+        _stagesByLevelDatas[_currentLevel][_currentLevelStageIndex] = new(updateData.stage, updateData.hidden);
     }
 
 

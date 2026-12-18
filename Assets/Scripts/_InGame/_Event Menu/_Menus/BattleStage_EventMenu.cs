@@ -23,7 +23,7 @@ public class BattleStage_EventMenu : EventMenu
         if (battleStageCount <= 0) return false;
 
         BattleStage_ScrObj updateBattleStage = battleStages[UnityEngine.Random.Range(0, battleStages.Length)];
-        GameManager.instance.stageManager.stageMap.data.Update_CurrentStageData(new(updateBattleStage));
+        GameManager.instance.stageManager.stageMap.data.Update_CurrentStageData(new(updateBattleStage, false));
 
         return true;
     }

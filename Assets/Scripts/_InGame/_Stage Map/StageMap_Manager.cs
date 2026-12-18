@@ -81,7 +81,7 @@ public class StageMap_Manager : MonoBehaviour, ISaveLoadable, ISubscriptionHandl
 
     [Space(20)]
     [SerializeField] private StageMap_Icon[] _icons;
-    [SerializeField] private Sprite _randomStageIconSprite;
+    [SerializeField] private Sprite _hiddenStageIconSprite;
 
     [Space(20)]
     [SerializeField] private Image _playerIcon;
@@ -206,7 +206,8 @@ public class StageMap_Manager : MonoBehaviour, ISaveLoadable, ISubscriptionHandl
             if (addStages.Count <= 0) return;
             int randStageIndex = UnityEngine.Random.Range(0, addStages.Count);
 
-            targetData.Add(new(addStages[randStageIndex]));
+            // todo: set hidden state
+            targetData.Add(new(addStages[randStageIndex], true));
             addStages.RemoveAt(randStageIndex);
         }
     }
@@ -371,10 +372,8 @@ public class StageMap_Manager : MonoBehaviour, ISaveLoadable, ISubscriptionHandl
 
             if (stageAvailable == false) continue;
 
-            Stage_ScrObj stage = dataToUpdate.stage;
-            Sprite iconSprite = stage is BattleStage_ScrObj battleStage ? battleStage.stageIcon : _randomStageIconSprite;
-
-            icon.image.sprite = iconSprite;
+            Sprite iconSprite = dataToUpdate.stage.stageIcon;
+            icon.image.sprite = iconSprite != null && dataToUpdate.hidden == false ? iconSprite : _hiddenStageIconSprite;
 
             if (_data.TargetStage_onCurrentLevel(dataToUpdate, out int _))
             {

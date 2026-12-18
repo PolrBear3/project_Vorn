@@ -22,14 +22,17 @@ public class StageData
 
 
     // New
-    public StageData(Stage_ScrObj setStage, bool isHidden)
+    public StageData(Stage_ScrObj setStage)
     {
         _stage = setStage;
-        _hidden = isHidden;
     }
 
 
     // Data
+    public void Hide_Stage()
+    {
+        _hidden = true;
+    }
     public void Complete_Stage()
     {
         _stageCompleted = true;

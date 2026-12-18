@@ -206,8 +206,7 @@ public class StageMap_Manager : MonoBehaviour, ISaveLoadable, ISubscriptionHandl
             if (addStages.Count <= 0) return;
             int randStageIndex = UnityEngine.Random.Range(0, addStages.Count);
 
-            // todo: set hidden state
-            targetData.Add(new(addStages[randStageIndex], true));
+            targetData.Add(new(addStages[randStageIndex]));
             addStages.RemoveAt(randStageIndex);
         }
     }
@@ -271,15 +270,44 @@ public class StageMap_Manager : MonoBehaviour, ISaveLoadable, ISubscriptionHandl
         }
         return generatedDatas;
     }
+    private void Assign_HiddenStates_toStageDatas(List<List<StageData>> levelStageDatas)
+    {
+        for (int i = 0; i < levelStageDatas.Count; i++)
+        {
+            List<StageData> stageDatas = levelStageDatas[i];
+            List<int> candidateIndexes = new();
+
+            for (int j = 0; j < stageDatas.Count; j++)
+            {
+                if (stageDatas[j] == null) continue;
+                candidateIndexes.Add(j);
+            }
+
+            if (candidateIndexes.Count <= 1) continue;
+            int hideCount = Random.Range(0, stageDatas.Count - 1);
+
+            for (int j = 0; j < hideCount; j++)
+            {
+                int candidateIndex = Random.Range(0, candidateIndexes.Count);
+                int hideStageIndex = candidateIndexes[candidateIndex];
+
+                stageDatas[hideStageIndex].Hide_Stage();
+                candidateIndexes.RemoveAt(candidateIndex);
+            }
+        }
+    }
+
     private void Set_NewData()
     {
-        _data = new(NewRun_StageDatas_byLevel());
+        List<List<StageData>> newStageDatas = NewRun_StageDatas_byLevel();
+        Assign_HiddenStates_toStageDatas(newStageDatas);
+
+        _data = new(newStageDatas);
 
         List<StageData> startingStageDatas = _data.TargetLevel_StageDatas(0, false);
-
         StageData startingStage = startingStageDatas[UnityEngine.Random.Range(0, startingStageDatas.Count)];
-        if (_data.TargetStage_onCurrentLevel(startingStage, out int levelStageIndex) == false) return;
 
+        if (_data.TargetStage_onCurrentLevel(startingStage, out int levelStageIndex) == false) return;
         _data.Update_CurrentLevel_StageIndex(levelStageIndex);
     }
 

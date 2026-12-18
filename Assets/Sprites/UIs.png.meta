@@ -928,6 +928,27 @@ TextureImporter:
       indices: 
       edges: []
       weights: []
+    - serializedVersion: 2
+      name: UIs_39
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 96
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3819ae70481a842d6881c57f6a42bfab
+      internalID: 1380818283
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
     outline: []
     physicsShape: []
     bones: []
@@ -972,6 +993,7 @@ TextureImporter:
       UIs_36: 1476806163
       UIs_37: 89217113
       UIs_38: 2109958501
+      UIs_39: 1380818283
       UIs_4: 2097969347
       UIs_5: 1062549150
       UIs_6: -657965912

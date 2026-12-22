@@ -8,6 +8,8 @@ public enum InteractableState
     Taunt,
     Shield,
     Frozen
+    // Stealth
+    // Silenced
 }
 
 public interface IInteractable
@@ -36,6 +38,7 @@ public class InteractionData
     public int currentHealth => _currentHealth;
 
     [ES3Serializable] private List<int> _healthModifiedHistoryDatas = new();
+    public List<int> healthModifiedHistoryDatas => _healthModifiedHistoryDatas;
 
 
     // States
@@ -64,9 +67,6 @@ public class InteractionData
 
     [SerializeField][ES3Serializable][Range(0, 10)] private int _targetSelectCount;
     public int targetSelectCount => _targetSelectCount;
-
-
-    private const int _maxHistoryDataCount = 10;
 
 
     /// <summary>
@@ -138,26 +138,17 @@ public class InteractionData
         _turnCount++;
     }
 
-
-    public int HealthModifiedHistory_DataValue(int dataIndex)
+    public void Update_InteractRange(int updateRange)
     {
-        if (_healthModifiedHistoryDatas == null) return 0;
 
-        int dataCount = _healthModifiedHistoryDatas.Count;
-        if (dataCount <= 0) return 0;
-
-        int index = Mathf.Clamp(dataIndex, 0, dataCount - 1);
-        return _healthModifiedHistoryDatas[dataCount - 1 - index];
     }
-    private void Track_HealthModifiedHistory(int modifyValue)
+    public void Update_TargetSelectCount(int updateCount)
     {
-        if (modifyValue == 0) return;
-        _healthModifiedHistoryDatas.Add(modifyValue);
 
-        if (_healthModifiedHistoryDatas.Count <= _maxHistoryDataCount) return;
-        _healthModifiedHistoryDatas.RemoveAt(0);
     }
 
+
+    // This Health Modified
     public bool Update_MaxHealth(int newValue, out int modifiedValue)
     {
         newValue = Mathf.Max(_currentHealth, newValue);
@@ -177,16 +168,22 @@ public class InteractionData
         newValue = Mathf.Min(newValue, _maxHealth);
         modifiedValue = newValue - _currentHealth;
 
-        if (modifiedValue == 0 && newValue > 0) return false;
+        if (modifiedValue == 0)
+        {
+            _healthModifiedHistoryDatas.Add(0);
+            return false;
+        }
 
         if (_currentHealth > 0 && modifiedValue < 0 && Remove_State(InteractableState.Shield))
         {
             modifiedValue = 0;
+            _healthModifiedHistoryDatas.Add(modifiedValue);
+
             return false;
         }
 
         _currentHealth = newValue;
-        Track_HealthModifiedHistory(modifiedValue);
+        _healthModifiedHistoryDatas.Add(modifiedValue);
 
         OnHealthModifiedUpdate?.Invoke(modifiedValue);
         OnHealthUpdate?.Invoke(_maxHealth, _currentHealth);
@@ -194,13 +191,24 @@ public class InteractionData
         return true;
     }
 
+    public int HealthModifiedHistory_DataValue(int dataIndex)
+    {
+        if (_healthModifiedHistoryDatas == null) return 0;
 
+        int dataCount = _healthModifiedHistoryDatas.Count;
+        if (dataCount <= 0) return 0;
+
+        int index = Mathf.Clamp(dataIndex, 0, dataCount - 1);
+        return _healthModifiedHistoryDatas[dataCount - 1 - index];
+    }
+
+
+    // Ohter Health Modify
     public void Update_HealthModifyValue(int updateValue)
     {
         _healthModifyValue = updateValue;
         OnHealthModifyValueUpdate?.Invoke(_healthModifyValue);
     }
-
     public int HealthModifyHistory_DataValue(int dataIndex)
     {
         if (_healthModifyHistoryDatas == null) return 0;
@@ -211,16 +219,9 @@ public class InteractionData
         int index = Mathf.Clamp(dataIndex, 0, dataCount - 1);
         return _healthModifyHistoryDatas[dataCount - 1 - index];
     }
-    public void Track_HealthModifyHistory(int modifyValue)
-    {
-        if (modifyValue == 0) return;
-        _healthModifyHistoryDatas.Add(modifyValue);
-
-        if (_healthModifyHistoryDatas.Count <= _maxHistoryDataCount) return;
-        _healthModifyHistoryDatas.RemoveAt(0);
-    }
 
 
+    // State
     /// <returns> 
     /// true if add successful
     /// </returns>

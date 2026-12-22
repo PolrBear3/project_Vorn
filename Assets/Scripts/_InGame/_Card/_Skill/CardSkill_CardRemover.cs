@@ -56,7 +56,10 @@ public class CardSkill_CardRemover : CardSkill
             InteractionData_UpdateController dataController = removeCard.interactionDataUpdater;
             InteractionData data = dataController.targetData;
 
+            data.Remove_State(InteractableState.Shield);
             data.Update_CurrentHealth(0, out int modifiedValue);
+
+            yield return dataController.Handle_StateUpdate();
             yield return dataController.Handle_HealthUpdate(modifiedValue);
         }
     }

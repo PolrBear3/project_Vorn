@@ -29,5 +29,7 @@ MonoBehaviour:
   _spawnCard: {fileID: 11400000, guid: 3315c924a82ca49358b3067216bbf7d7, type: 2}
   _proprietaryCards:
   - {fileID: 11400000, guid: 3a8d880d0900c40bcb51f3e3b20450c7, type: 2}
+  - {fileID: 11400000, guid: 19c25bb88514a43938c863d804a3a0a9, type: 2}
+  - {fileID: 11400000, guid: df41ca6c5591442f7a29a54e3e3c4965, type: 2}
   _drawCount: 2
   _movementManaCost: 1

@@ -12,4 +12,4 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7a976ed8d5d854c3b9c480503214ebfe, type: 3}
   m_Name: Damaged
   m_EditorClassIdentifier: 
-  _successValue: -1
+  _thresholdValue: -1

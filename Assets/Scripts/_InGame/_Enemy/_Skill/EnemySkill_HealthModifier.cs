@@ -22,7 +22,7 @@ public class EnemySkill_HealthModifier : EnemySkill
             int modifyValue = _healthModifyValue != 0 ? _healthModifyValue : enemyData.healthModifyValue;
 
             targetData.Update_CurrentHealth(targetData.currentHealth + modifyValue, out int modifiedValue);
-            enemyData.Track_HealthModifyHistory(modifiedValue);
+            enemyData.healthModifyHistoryDatas.Add(modifiedValue);
 
             yield return targetController.Handle_StateUpdate();
             yield return targetController.Handle_HealthUpdate(modifiedValue);

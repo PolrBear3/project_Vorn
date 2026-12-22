@@ -6,6 +6,7 @@ using UnityEngine;
 public class HealthModify_SuccessCount : ActivateCondition_ScrObj
 {
     [Space(20)]
+    [SerializeField] private bool _excludeEmptyModifications; // todo does this solve the problem?
     [SerializeField][Range(0, 100)] private int _successCount;
 
 
@@ -15,7 +16,16 @@ public class HealthModify_SuccessCount : ActivateCondition_ScrObj
         IInteractable activatingInteractable = data.interactableSource;
         if (activatingInteractable == null) return false;
 
-        int modifyCount = activatingInteractable.interactionDataUpdater.targetData.healthModifyHistoryDatas.Count;
-        return modifyCount >= _successCount;
+        List<int> datas = activatingInteractable.interactionDataUpdater.targetData.healthModifyHistoryDatas;
+        if (_excludeEmptyModifications == false) return datas.Count >= _successCount;
+
+        int successCount = 0;
+
+        for (int i = 0; i < datas.Count; i++)
+        {
+            if (datas[i] == 0) continue;
+            successCount++;
+        }
+        return successCount >= _successCount;
     }
 }

@@ -2,11 +2,11 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-[CreateAssetMenu(menuName = "New ScriptableObject/New Activate Condition/Health Modified Success Count")]
-public class HealthModified_SuccessCount : ActivateCondition_ScrObj
+[CreateAssetMenu(menuName = "New ScriptableObject/New Activate Condition/Recent Health Modified Threshold")]
+public class RecentHealthModified_Threshold : ActivateCondition_ScrObj
 {
     [Space(20)]
-    [SerializeField][Range(-100, 100)] private int _successValue;
+    [SerializeField][Range(-100, 100)] private int _thresholdValue;
 
 
     // ActivateCondition_ScrObj
@@ -20,8 +20,8 @@ public class HealthModified_SuccessCount : ActivateCondition_ScrObj
 
         int recentHealthModifiedValue = interactableData.HealthModifiedHistory_DataValue(0);
 
-        if (_successValue < 0 && recentHealthModifiedValue <= _successValue) return true;
-        if (_successValue > 0 && recentHealthModifiedValue >= _successValue) return true;
+        if (_thresholdValue < 0 && recentHealthModifiedValue <= _thresholdValue) return true;
+        if (_thresholdValue > 0 && recentHealthModifiedValue >= _thresholdValue) return true;
 
         return false;
     }

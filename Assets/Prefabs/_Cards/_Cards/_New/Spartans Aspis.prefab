@@ -1,6 +1,6 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
---- !u!1001 &2570451223172328962
+--- !u!1001 &6407174810525111089
 PrefabInstance:
   m_ObjectHideFlags: 0
   serializedVersion: 2
@@ -51,38 +51,26 @@ PrefabInstance:
     - target: {fileID: 2496871960968193111, guid: cae35370ec70f430d831db32732cc2b6, type: 3}
       propertyPath: m_Sprite
       value: 
-      objectReference: {fileID: 813988764, guid: 9c318aef96e4541adb575bbae3e2530f, type: 3}
+      objectReference: {fileID: 1098275070, guid: 9c318aef96e4541adb575bbae3e2530f, type: 3}
     - target: {fileID: 4373037325833083918, guid: cae35370ec70f430d831db32732cc2b6, type: 3}
       propertyPath: _skillDatas.Array.size
-      value: 2
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 4373037325833083918, guid: cae35370ec70f430d831db32732cc2b6, type: 3}
-      propertyPath: _skillDatas.Array.data[0]._trigger
-      value: 2
-      objectReference: {fileID: 0}
-    - target: {fileID: 4373037325833083918, guid: cae35370ec70f430d831db32732cc2b6, type: 3}
-      propertyPath: _skillDatas.Array.data[1]._trigger
-      value: 6
+      propertyPath: _skillDatas.Array.data[0]._target
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 4373037325833083918, guid: cae35370ec70f430d831db32732cc2b6, type: 3}
       propertyPath: _skillDatas.Array.data[0]._cardSkills.Array.size
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 4373037325833083918, guid: cae35370ec70f430d831db32732cc2b6, type: 3}
-      propertyPath: _skillDatas.Array.data[1]._cardSkills.Array.size
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 4373037325833083918, guid: cae35370ec70f430d831db32732cc2b6, type: 3}
       propertyPath: _skillDatas.Array.data[0]._cardSkills.Array.data[0]
       value: 
-      objectReference: {fileID: 6772192775373797016}
-    - target: {fileID: 4373037325833083918, guid: cae35370ec70f430d831db32732cc2b6, type: 3}
-      propertyPath: _skillDatas.Array.data[1]._cardSkills.Array.data[0]
-      value: 
-      objectReference: {fileID: 5061961075796272827}
+      objectReference: {fileID: 6214673298498538430}
     - target: {fileID: 5745818195482502680, guid: cae35370ec70f430d831db32732cc2b6, type: 3}
       propertyPath: m_Name
-      value: Seed
+      value: Spartans Aspis
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -90,57 +78,33 @@ PrefabInstance:
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 5745818195482502680, guid: cae35370ec70f430d831db32732cc2b6, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 6772192775373797016}
-    - targetCorrespondingSourceObject: {fileID: 5745818195482502680, guid: cae35370ec70f430d831db32732cc2b6, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 5061961075796272827}
+      addedObject: {fileID: 6214673298498538430}
   m_SourcePrefab: {fileID: 100100000, guid: cae35370ec70f430d831db32732cc2b6, type: 3}
---- !u!1 &7787054640005269530 stripped
+--- !u!1 &1682064498705036585 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 5745818195482502680, guid: cae35370ec70f430d831db32732cc2b6, type: 3}
-  m_PrefabInstance: {fileID: 2570451223172328962}
+  m_PrefabInstance: {fileID: 6407174810525111089}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &6772192775373797016
+--- !u!114 &6214673298498538430
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7787054640005269530}
+  m_GameObject: {fileID: 1682064498705036585}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 933ebb576dcc043a2835b16736223f24, type: 3}
+  m_Script: {fileID: 11500000, guid: 8dbca6a1ff0ec4e7e88d04a52ab802c4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   _configurationData:
     _maxActivationCount: 0
-    _activationDelayTurnCount: 2
-    _includeCurrentTile: 1
+    _activationDelayTurnCount: 0
+    _includeCurrentTile: 0
     _duplicateTargeting: 0
-    _targetingCount: 0
+    _targetingCount: 2
   _currentTileConditions: []
-  _candidateTargetTileConditions: []
-  _targetCards: []
---- !u!114 &5061961075796272827
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7787054640005269530}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 3998a9086f59d4abdae6f980976bfe7d, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _configurationData:
-    _maxActivationCount: 0
-    _activationDelayTurnCount: 2
-    _includeCurrentTile: 1
-    _duplicateTargeting: 0
-    _targetingCount: 0
-  _currentTileConditions: []
-  _candidateTargetTileConditions: []
-  _addToBuiltDeck: 0
-  _spawnCards:
-  - {fileID: 11400000, guid: 98935fde679d74181baa9e937d969459, type: 2}
+  _candidateTargetTileConditions:
+  - {fileID: 11400000, guid: 68a47b1c62951431a9179df3089e850c, type: 2}
+  _statesToAdd: 00000000
+  _statesToRemove: 

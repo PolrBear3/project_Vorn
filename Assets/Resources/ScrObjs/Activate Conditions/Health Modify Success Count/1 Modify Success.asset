@@ -12,4 +12,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 16460469f601b491a90e15aac94a7164, type: 3}
   m_Name: 1 Modify Success
   m_EditorClassIdentifier: Assembly-CSharp::HealthModify_SuccessCount
+  _excludeEmptyModifications: 1
   _successCount: 1

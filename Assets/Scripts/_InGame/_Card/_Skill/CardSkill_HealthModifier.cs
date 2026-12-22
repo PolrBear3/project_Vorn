@@ -20,7 +20,7 @@ public class CardSkill_HealthModifier : CardSkill
             InteractionData targetData = targetController.targetData;
 
             targetData.Update_CurrentHealth(targetData.currentHealth + _healthModifyValue, out int modifiedValue);
-            currentCardData.Track_HealthModifyHistory(modifiedValue);
+            currentCardData.healthModifyHistoryDatas.Add(modifiedValue);
 
             yield return targetController.Handle_StateUpdate();
             yield return targetController.Handle_HealthUpdate(modifiedValue);

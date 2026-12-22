@@ -27,12 +27,12 @@ public class EdgeTile_DamageSystem : MonoBehaviour, ISubscriptionHandler
     // ISubscriptionHandler
     public void Subscribe_All()
     {
-        //GameManager.instance.stageManager.endTurnEventBus.Register(2, Damage_EdgeTile_PlayerInteractables);
+        GameManager.instance.stageManager.endTurnEventBus.Register(2, Damage_EdgeTile_PlayerInteractables);
     }
 
     public void UnSubscribe_All()
     {
-        //GameManager.instance.stageManager.endTurnEventBus.UnRegister(Damage_EdgeTile_PlayerInteractables);
+        GameManager.instance.stageManager.endTurnEventBus.UnRegister(Damage_EdgeTile_PlayerInteractables);
     }
 
 
@@ -83,7 +83,7 @@ public class EdgeTile_DamageSystem : MonoBehaviour, ISubscriptionHandler
             InteractionData_UpdateController dataController = interactable.interactionDataUpdater;
             InteractionData data = dataController.targetData;
 
-            data.Update_CurrentHealth(data.currentHealth - stackDamageCount, out int modifiedValue);
+            data.Update_CurrentHealth(InteractableSource.Environment, data.currentHealth - stackDamageCount, out int modifiedValue);
 
             yield return dataController.Handle_StateUpdate();
             yield return dataController.Handle_HealthUpdate(modifiedValue);

@@ -16,7 +16,7 @@ public class HealthModify_SuccessCount : ActivateCondition_ScrObj
         IInteractable activatingInteractable = data.interactableSource;
         if (activatingInteractable == null) return false;
 
-        List<int> datas = activatingInteractable.interactionDataUpdater.targetData.healthModifyHistoryDatas;
+        List<int> datas = activatingInteractable.interactionDataUpdater.targetData.healthModifyHistoryValues;
         if (_excludeEmptyModifications == false) return datas.Count >= _successCount;
 
         int successCount = 0;

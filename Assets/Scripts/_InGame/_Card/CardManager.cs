@@ -337,9 +337,9 @@ public class CardManager : MonoBehaviour, ISubscriptionHandler
         bool toggled = manager.tileManager.tileTargeting.Toggle_Targeting(selectedCard);
         if (toggled == false) return;
 
-        // Most recently toggled cards act first
+        // Most recently toggled cards act last.
         _placedCards.Remove(selectedCard);
-        _placedCards.Insert(0, selectedCard);
+        _placedCards.Add(selectedCard);
     }
 
 

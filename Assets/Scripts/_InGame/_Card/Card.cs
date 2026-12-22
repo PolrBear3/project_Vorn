@@ -225,8 +225,8 @@ public class Card : MonoBehaviour, ISubscriptionHandler, ITileTargeting, IIntera
             {
                 InteractionData targetData = targetInteractableController.targetData;
 
-                targetInteractableController.targetData.Update_CurrentHealth(targetData.currentHealth + modifyValue, out int modifiedValue);
-                currentdata.healthModifyHistoryDatas.Add(modifiedValue);
+                targetInteractableController.targetData.Update_CurrentHealth(InteractableSource.Card, targetData.currentHealth + modifyValue, out int modifiedValue);
+                currentdata.healthModifyHistoryValues.Add(modifiedValue);
 
                 _modifyIndicator.Toggle_ValueBox(modifiedValue != 0);
 

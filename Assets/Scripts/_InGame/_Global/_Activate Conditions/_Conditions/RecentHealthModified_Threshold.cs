@@ -6,6 +6,7 @@ using UnityEngine;
 public class RecentHealthModified_Threshold : ActivateCondition_ScrObj
 {
     [Space(20)]
+    [SerializeField] private InteractableSource _targetSource;
     [SerializeField][Range(-100, 100)] private int _thresholdValue;
 
 
@@ -16,9 +17,12 @@ public class RecentHealthModified_Threshold : ActivateCondition_ScrObj
         if (activatingInteractable == null) return false;
 
         InteractionData interactableData = activatingInteractable.interactionDataUpdater.targetData;
-        if (interactableData.currentHealth <= 0) return false;
+        HealthModification_SourceData recentModifiedData = interactableData.HealthModifiedHistory_ModificationValue(0);
 
-        int recentHealthModifiedValue = interactableData.HealthModifiedHistory_DataValue(0);
+        if (recentModifiedData == null) return false;
+        if (_targetSource != InteractableSource.Unkown && recentModifiedData.source != _targetSource) return false;
+
+        int recentHealthModifiedValue = recentModifiedData.modificationValue;
 
         if (_thresholdValue < 0 && recentHealthModifiedValue <= _thresholdValue) return true;
         if (_thresholdValue > 0 && recentHealthModifiedValue >= _thresholdValue) return true;

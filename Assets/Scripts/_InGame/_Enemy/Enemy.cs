@@ -234,8 +234,8 @@ public class Enemy : MonoBehaviour, ISubscriptionHandler, IInteractable
 
         InteractionData targetData = targetInteractable.interactionDataUpdater.targetData;
 
-        targetData.Update_CurrentHealth(targetData.currentHealth + damageValue, out int modifiedValue);
-        currentEnemyData.healthModifyHistoryDatas.Add(modifiedValue);
+        targetData.Update_CurrentHealth(InteractableSource.Enemy, targetData.currentHealth + damageValue, out int modifiedValue);
+        currentEnemyData.healthModifyHistoryValues.Add(modifiedValue);
 
         return modifiedValue;
     }

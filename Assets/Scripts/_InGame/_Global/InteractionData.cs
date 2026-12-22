@@ -3,18 +3,43 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
+public enum InteractableSource
+{
+    Unkown,
+    Hero,
+    Card,
+    Enemy,
+    Environment
+}
+
 public enum InteractableState
 {
     Taunt,
     Shield,
-    Frozen
-    // Stealth
-    // Silenced
+    Frozen,
+    Stealth,
+    Silenced
 }
 
 public interface IInteractable
 {
     InteractionData_UpdateController interactionDataUpdater { get; }
+}
+
+[System.Serializable]
+public class HealthModification_SourceData
+{
+    private InteractableSource _source;
+    public InteractableSource source => _source;
+
+    private int _modificationValue;
+    public int modificationValue => _modificationValue;
+
+    public HealthModification_SourceData(InteractableSource source, int value)
+    {
+        _source = source;
+        _modificationValue = value;
+    }
 }
 
 [System.Serializable]
@@ -30,15 +55,15 @@ public class InteractionData
     public int turnCount => _turnCount;
 
 
-    // Health
+    // This Health
     [SerializeField][ES3Serializable][Range(0, 100)] private int _maxHealth;
     public int maxHealth => _maxHealth;
 
     [ES3Serializable] private int _currentHealth;
     public int currentHealth => _currentHealth;
 
-    [ES3Serializable] private List<int> _healthModifiedHistoryDatas = new();
-    public List<int> healthModifiedHistoryDatas => _healthModifiedHistoryDatas;
+    [ES3Serializable] private List<HealthModification_SourceData> _healthModifiedHistoryDatas = new();
+    public List<HealthModification_SourceData> healthModifiedHistoryDatas => _healthModifiedHistoryDatas;
 
 
     // States
@@ -51,13 +76,13 @@ public class InteractionData
     public Dictionary<InteractableState, int> stateDatas => _stateDatas;
 
 
-    // Health Modify
+    // Other Health Modify
     [Space(10)]
     [SerializeField][ES3Serializable][Range(-100, 100)] private int _healthModifyValue;
     public int healthModifyValue => _healthModifyValue;
 
-    [ES3Serializable] private List<int> _healthModifyHistoryDatas = new();
-    public List<int> healthModifyHistoryDatas => _healthModifyHistoryDatas;
+    [ES3Serializable] private List<int> _healthModifyHistoryValues = new();
+    public List<int> healthModifyHistoryValues => _healthModifyHistoryValues;
 
 
     // Interaction
@@ -106,7 +131,7 @@ public class InteractionData
         }
 
         _healthModifyValue = newData._healthModifyValue;
-        _healthModifyHistoryDatas = new(newData._healthModifyHistoryDatas);
+        _healthModifyHistoryValues = new(newData._healthModifyHistoryValues);
 
         _interactRange = newData._interactRange;
         _targetSelectCount = newData._targetSelectCount;
@@ -163,27 +188,27 @@ public class InteractionData
 
         return true;
     }
-    public bool Update_CurrentHealth(int newValue, out int modifiedValue)
+    public bool Update_CurrentHealth(InteractableSource source, int newValue, out int modifiedValue)
     {
         newValue = Mathf.Min(newValue, _maxHealth);
         modifiedValue = newValue - _currentHealth;
 
         if (modifiedValue == 0)
         {
-            _healthModifiedHistoryDatas.Add(0);
+            _healthModifiedHistoryDatas.Add(new(source, 0));
             return false;
         }
 
         if (_currentHealth > 0 && modifiedValue < 0 && Remove_State(InteractableState.Shield))
         {
             modifiedValue = 0;
-            _healthModifiedHistoryDatas.Add(modifiedValue);
+            _healthModifiedHistoryDatas.Add(new(source, modifiedValue));
 
             return false;
         }
 
         _currentHealth = newValue;
-        _healthModifiedHistoryDatas.Add(modifiedValue);
+        _healthModifiedHistoryDatas.Add(new(source, modifiedValue));
 
         OnHealthModifiedUpdate?.Invoke(modifiedValue);
         OnHealthUpdate?.Invoke(_maxHealth, _currentHealth);
@@ -191,15 +216,40 @@ public class InteractionData
         return true;
     }
 
-    public int HealthModifiedHistory_DataValue(int dataIndex)
+
+    public HealthModification_SourceData HealthModifiedHistory_ModificationValue(int dataIndex)
     {
-        if (_healthModifiedHistoryDatas == null) return 0;
+        if (_healthModifiedHistoryDatas == null) return null;
 
         int dataCount = _healthModifiedHistoryDatas.Count;
-        if (dataCount <= 0) return 0;
+        if (dataCount <= 0) return null;
 
         int index = Mathf.Clamp(dataIndex, 0, dataCount - 1);
         return _healthModifiedHistoryDatas[dataCount - 1 - index];
+    }
+
+    public int Overall_HealthModifiedValue()
+    {
+        int overallValue = 0;
+
+        foreach (HealthModification_SourceData data in _healthModifiedHistoryDatas)
+        {
+            overallValue += data.modificationValue;
+        }
+        return overallValue;
+    }
+    public int Overall_HealthModifiedValue(InteractableSource source)
+    {
+        int overallValue = 0;
+
+        for (int i = 0; i < _healthModifiedHistoryDatas.Count; i++)
+        {
+            HealthModification_SourceData data = _healthModifiedHistoryDatas[i];
+            if (data.source != source) continue;
+
+            overallValue += data.modificationValue;
+        }
+        return overallValue;
     }
 
 
@@ -209,15 +259,15 @@ public class InteractionData
         _healthModifyValue = updateValue;
         OnHealthModifyValueUpdate?.Invoke(_healthModifyValue);
     }
-    public int HealthModifyHistory_DataValue(int dataIndex)
+    public int HealthModifyHistory_Value(int dataIndex)
     {
-        if (_healthModifyHistoryDatas == null) return 0;
+        if (_healthModifyHistoryValues == null) return 0;
 
-        int dataCount = _healthModifyHistoryDatas.Count;
+        int dataCount = _healthModifyHistoryValues.Count;
         if (dataCount <= 0) return 0;
 
         int index = Mathf.Clamp(dataIndex, 0, dataCount - 1);
-        return _healthModifyHistoryDatas[dataCount - 1 - index];
+        return _healthModifyHistoryValues[dataCount - 1 - index];
     }
 
 

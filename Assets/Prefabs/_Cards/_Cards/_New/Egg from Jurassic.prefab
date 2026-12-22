@@ -159,7 +159,8 @@ MonoBehaviour:
     _includeCurrentTile: 1
     _duplicateTargeting: 0
     _targetingCount: 0
-  _currentTileConditions: []
+  _currentTileConditions:
+  - {fileID: 11400000, guid: 5cca0054291f1492eac9ef84affe21ba, type: 2}
   _candidateTargetTileConditions: []
   _addToBuiltDeck: 0
   _spawnCards:

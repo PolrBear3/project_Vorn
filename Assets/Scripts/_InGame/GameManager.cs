@@ -163,7 +163,7 @@ public class GameManager_Inspector : Editor
 
             foreach (Enemy enemy in spawnedEnemies)
             {
-                enemy.data.currentData.Update_CurrentHealth(0, out int _);
+                enemy.data.currentData.Update_CurrentHealth(InteractableSource.Unkown, 0, out int _);
             }
         }
 

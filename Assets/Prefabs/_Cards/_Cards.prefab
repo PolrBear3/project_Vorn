@@ -409,6 +409,7 @@ MonoBehaviour:
   _healthUpdateAnimators:
   - {fileID: 1413861387649704042}
   - {fileID: 1511293945915075703}
+  _stateUpdateRenderer: {fileID: 2496871960968193111}
   _stateUpdateAnimators:
   - {fileID: 4498859988993091307}
   - {fileID: 6826967790141273598}
@@ -430,8 +431,6 @@ MonoBehaviour:
   _contentSpriteRenderer: {fileID: 2496871960968193111}
   _interactionDataUpdater: {fileID: 1441753937466206074}
   _modifyIndicator: {fileID: 5384801785166209642}
-  _runActionConditions: []
-  _tileTargetingConditions: []
   _currentTileConditions: []
   _eachTargetingTileConditions: []
   _skillDatas: []

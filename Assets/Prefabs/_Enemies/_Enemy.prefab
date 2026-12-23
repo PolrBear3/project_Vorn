@@ -70,6 +70,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _healthUpdateAnimators:
   - {fileID: 5980303246077372278}
+  _stateUpdateRenderer: {fileID: 1613547910854064946}
   _stateUpdateAnimators:
   - {fileID: 4383023456545675476}
   - {fileID: 275501719406875958}

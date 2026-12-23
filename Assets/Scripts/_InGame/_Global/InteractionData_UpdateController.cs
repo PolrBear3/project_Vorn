@@ -7,7 +7,13 @@ public class InteractionData_UpdateController : MonoBehaviour
 {
     [Space(20)]
     [SerializeField] private Animator_Controller[] _healthUpdateAnimators;
+
+    [Space(20)]
+    [SerializeField] private SpriteRenderer _stateUpdateRenderer;
     [SerializeField] private Animator_Controller[] _stateUpdateAnimators;
+
+    [Space(10)]
+    [SerializeField] private Color _stealthColor;
 
     [Space(20)]
     [SerializeField] private bool _preserveAfterDeath;
@@ -95,7 +101,10 @@ public class InteractionData_UpdateController : MonoBehaviour
 
             foreach (InteractableState state in Enum.GetValues(typeof(InteractableState)))
             {
-                if (animator.currentState != InteractableState_Animation.InteractableState_AnimationName(state, true)) continue;
+                string stateName = InteractableState_Animation.InteractableState_AnimationName(state, true);
+
+                if (string.IsNullOrEmpty(stateName)) continue;
+                if (animator.currentState != stateName) continue;
 
                 occupied = true;
                 break;

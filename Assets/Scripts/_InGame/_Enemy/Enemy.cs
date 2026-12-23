@@ -188,8 +188,13 @@ public class Enemy : MonoBehaviour, ISubscriptionHandler, IInteractable
         for (int i = interactRangeCards.Count - 1; i >= 0; i--)
         {
             CardData cardData = interactRangeCards[i].data;
+            InteractionData interactionData = cardData.currentData;
 
-            if (cardData.generatedEnemy == null && cardData.currentData.currentHealth > 0) continue;
+            bool cardDamageable = cardData.generatedEnemy == null &&
+                interactionData.currentHealth > 0 &&
+                interactionData.Has_State(InteractableState.Stealth) == false;
+
+            if (cardDamageable) continue;
             interactRangeCards.RemoveAt(i);
         }
 
@@ -367,6 +372,9 @@ public class Enemy : MonoBehaviour, ISubscriptionHandler, IInteractable
 
         if (damageTarget != null)
         {
+            enemyInteractionData.Remove_State(InteractableState.Stealth);
+            yield return _interactionDataUpdater.Handle_StateUpdate();
+
             yield return _preDamageSkillBus.RunSequential_DelayBusEvents();
             int damageValue = Damage_Interactable(damageTarget);
 

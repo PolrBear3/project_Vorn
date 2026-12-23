@@ -301,7 +301,6 @@ public class EnemyManager : MonoBehaviour, ISubscriptionHandler
 
 
     // Target Tiles (Codex Version)
-    // todo does this version search for condition tiles first then taunt?
     private int TargetTile_PathDistance(Tile startingTile, Tile targetTile)
     {
         TileManager tileManager = GameManager.instance.tileManager;
@@ -335,7 +334,11 @@ public class EnemyManager : MonoBehaviour, ISubscriptionHandler
                 if (tile == null || tile == enemy.movement.currentTile || assignedTiles.Contains(tile)) continue;
 
                 IInteractable target = tile.CurrentOccupant_Interactable();
-                if (target != null && target.interactionDataUpdater.targetData.currentHealth <= 0) continue;
+                if (target != null)
+                {
+                    InteractionData targetData = target.interactionDataUpdater.targetData;
+                    if (targetData.currentHealth <= 0 || targetData.Has_State(InteractableState.Stealth)) continue;
+                }
                 if (checkConditions && CustomData_Utility.Conditions_ActivateAvailable(
                     new(tile, target), enemy.targetTileConditions) == false) continue;
 

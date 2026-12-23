@@ -64,6 +64,9 @@ public class Card : MonoBehaviour, ISubscriptionHandler, ITileTargeting, IIntera
 
     public bool Targeting_Available(Tile targetingTile)
     {
+        IInteractable targetingInteractable = targetingTile.CurrentOccupant_Interactable();
+        if (targetingInteractable != null && targetingInteractable.interactionDataUpdater.targetData.Has_State(InteractableState.Stealth)) return false;
+
         int distance = Utility.Chebyshev_Distance(_placedTile.data.position, targetingTile.data.position);
         return distance <= _data.currentData.interactRange;
     }
@@ -225,7 +228,7 @@ public class Card : MonoBehaviour, ISubscriptionHandler, ITileTargeting, IIntera
             {
                 InteractionData targetData = targetInteractableController.targetData;
 
-                targetInteractableController.targetData.Update_CurrentHealth(InteractableSource.Card, targetData.currentHealth + modifyValue, out int modifiedValue);
+                targetData.Update_CurrentHealth(InteractableSource.Card, targetData.currentHealth + modifyValue, out int modifiedValue);
                 currentdata.healthModifyHistoryValues.Add(modifiedValue);
 
                 _modifyIndicator.Toggle_ValueBox(modifiedValue != 0);
@@ -266,6 +269,12 @@ public class Card : MonoBehaviour, ISubscriptionHandler, ITileTargeting, IIntera
         {
             Reset_ActionDatas();
             yield break;
+        }
+
+        if (_tileTargeting.targetingTiles.Count > 0)
+        {
+            currentCardData.Remove_State(InteractableState.Stealth);
+            yield return _interactionDataUpdater.Handle_StateUpdate();
         }
 
         yield return _preUpdateSkillBus.RunSequential_DelayBusEvents();
